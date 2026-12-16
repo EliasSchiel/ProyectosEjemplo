@@ -1,0 +1,4 @@
+# Configuración de Netlify. Las rutas son relativas a esta carpeta (el "Base directory").
+[build]
+  command = "npm run build"
+  publish = "dist"
