@@ -1,0 +1,18 @@
+# Dependencias y compilados (Node / Astro)
+node_modules/
+dist/
+.astro/
+
+# Compilados de .NET (para la veterinaria)
+bin/
+obj/
+.vs/
+*.user
+
+# Entorno y sistema
+.env
+.env.*
+appsettings.Development.json
+.DS_Store
+Thumbs.db
+npm-debug.log*

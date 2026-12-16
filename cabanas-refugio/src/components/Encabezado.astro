@@ -1,0 +1,66 @@
+---
+import Icono from './Icono.astro';
+import { sitio } from '../data/sitio';
+
+const enlaces = [
+  { href: '#complejo', texto: 'El complejo' },
+  { href: '#cabanas', texto: 'Cabañas' },
+  { href: '#experiencias', texto: 'Experiencias' },
+  { href: '#ubicacion', texto: 'Ubicación' },
+  { href: '#preguntas', texto: 'Preguntas' },
+];
+---
+
+<!-- Transparente sobre la portada; se vuelve sólido al hacer scroll (ver script). -->
+<header id="encabezado" data-solido="false" class="group fixed inset-x-0 top-0 z-50 text-crema transition-colors duration-300 data-[solido=true]:bg-crema/95 data-[solido=true]:text-tinta data-[solido=true]:shadow-[0_1px_0_var(--color-borde)] data-[solido=true]:backdrop-blur">
+  <div class="contenedor flex h-18 items-center gap-6">
+    <a href="#inicio" class="flex items-center gap-2 font-display text-xl font-semibold no-underline">
+      <Icono nombre="arbol" class="size-6" />
+      {sitio.nombre}
+    </a>
+
+    <nav aria-label="Principal" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-7 text-[15px] font-bold">
+        {enlaces.map((e) => <li><a href={e.href} class="no-underline opacity-90 hover:opacity-100 hover:underline hover:underline-offset-4">{e.texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <a href="#reservar" class="btn btn-terracota ml-auto hidden sm:inline-flex lg:ml-0">Reservar</a>
+
+    <button id="menu-boton" type="button" class="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-crema/15 sm:ml-0 lg:hidden group-data-[solido=true]:bg-arena" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <Icono nombre="menu" class="size-6 menu-abrir" />
+      <Icono nombre="cerrar" class="hidden size-6 menu-cerrar" />
+    </button>
+  </div>
+
+  <div id="menu-movil" hidden class="border-t border-borde bg-crema text-tinta shadow-tarjeta lg:hidden">
+    <nav aria-label="Menú móvil" class="contenedor flex flex-col py-4">
+      {enlaces.map((e) => <a href={e.href} class="py-3 text-lg font-bold no-underline">{e.texto}</a>)}
+      <a href="#reservar" class="btn btn-terracota mt-3">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const encabezado = document.getElementById('encabezado')!;
+  const boton = document.getElementById('menu-boton')!;
+  const menu = document.getElementById('menu-movil')!;
+
+  const alHacerScroll = () => {
+    const abierto = !menu.hidden;
+    encabezado.dataset.solido = String(window.scrollY > 40 || abierto);
+  };
+  window.addEventListener('scroll', alHacerScroll, { passive: true });
+  alHacerScroll();
+
+  const alternarMenu = (abrir: boolean) => {
+    menu.hidden = !abrir;
+    boton.setAttribute('aria-expanded', String(abrir));
+    boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    boton.querySelector('.menu-abrir')!.classList.toggle('hidden', abrir);
+    boton.querySelector('.menu-cerrar')!.classList.toggle('hidden', !abrir);
+    alHacerScroll();
+  };
+  boton.addEventListener('click', () => alternarMenu(menu.hidden));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => alternarMenu(false)));
+</script>

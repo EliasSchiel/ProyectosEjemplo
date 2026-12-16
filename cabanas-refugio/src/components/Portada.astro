@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+import Icono from './Icono.astro';
+---
+
+<section id="inicio" class="relative flex min-h-[100svh] flex-col overflow-hidden bg-bosque text-crema">
+  <Image
+    src={imagen('hero.jpg')}
+    alt="Las cabañas del complejo entre árboles, con el deck común iluminado al atardecer"
+    class="absolute inset-0 size-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+    widths={[640, 1280, 1920]}
+    sizes="100vw"
+  />
+  <div class="absolute inset-0 bg-gradient-to-b from-noche/70 via-bosque/45 to-noche/80" aria-hidden="true"></div>
+
+  <div class="contenedor relative z-10 flex flex-1 flex-col items-center justify-center pt-28 pb-10 text-center">
+    <h1 class="max-w-4xl text-[38px] text-crema md:text-6xl">Desconectá de la rutina. Conectá con el bosque.</h1>
+    <p class="mt-6 max-w-2xl text-lg text-crema/90 md:text-xl">
+      Cuatro cabañas entre árboles, a 5 km de Villa General Belgrano. Pileta, parrillas y el silencio de las sierras.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#cabanas" class="btn btn-claro">Ver las cabañas</a>
+      <a href="#reservar" class="btn btn-transparente">Consultar disponibilidad</a>
+    </div>
+  </div>
+
+  <!-- Búsqueda rápida: completa el formulario de reserva con estos datos -->
+  <div class="contenedor relative z-10 pb-8 md:pb-12">
+    <form id="busqueda" class="grid grid-cols-2 items-end gap-3 rounded-3xl bg-crema p-4 text-tinta shadow-flotante md:grid-cols-[1fr_1fr_1fr_auto] md:gap-4 md:p-5">
+      <label class="etiqueta">Ingreso<input id="b-ingreso" type="date" class="campo" /></label>
+      <label class="etiqueta">Salida<input id="b-egreso" type="date" class="campo" /></label>
+      <label class="etiqueta col-span-2 md:col-span-1">
+        Huéspedes
+        <select id="b-huespedes" class="campo">
+          {[1, 2, 3, 4, 5, 6].map((n) => <option value={n} selected={n === 2}>{n} {n === 1 ? 'persona' : 'personas'}</option>)}
+        </select>
+      </label>
+      <button type="submit" class="btn btn-terracota col-span-2 md:col-span-1">
+        <Icono nombre="calendario" /> Armar mi reserva
+      </button>
+    </form>
+  </div>
+</section>

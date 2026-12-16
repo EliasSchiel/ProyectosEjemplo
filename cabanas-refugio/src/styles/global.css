@@ -1,0 +1,74 @@
+@import '@fontsource/gelasio/400.css';
+@import '@fontsource/gelasio/600.css';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import 'tailwindcss';
+
+/* Paleta y tipografías (basadas en la propuesta de Stitch) */
+@theme {
+  --color-bosque: #263d32;
+  --color-bosque-oscuro: #172820;
+  --color-noche: #0c1a13;
+  --color-salvia: #a3ad96;
+  --color-salvia-claro: #dce6cd;
+  --color-arena: #f3efe6;
+  --color-arena-oscuro: #eae5da;
+  --color-crema: #faf9f5;
+  --color-terracota: #8a4f35;
+  --color-terracota-oscuro: #6e3c27;
+  --color-terracota-claro: #ffdbcd;
+  --color-tinta: #343a35;
+  --color-tinta-suave: #4c534d;
+  --color-borde: #d4d3cc;
+
+  --font-display: 'Gelasio', Georgia, serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
+
+  --shadow-tarjeta: 0 1px 2px rgb(38 61 50 / 0.06), 0 12px 32px -14px rgb(38 61 50 / 0.28);
+  --shadow-flotante: 0 24px 60px -20px rgb(12 26 19 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-crema font-sans text-tinta antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold text-balance;
+    line-height: 1.12;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .contenedor { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+  .seccion { @apply py-20 md:py-28; }
+  .volanta { @apply mb-3 inline-flex items-center gap-2 text-[15px] font-bold text-terracota; }
+  .titulo { @apply text-[32px] text-tinta md:text-[44px]; }
+  .bajada { @apply mt-4 max-w-2xl text-lg text-tinta-suave text-pretty; }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold no-underline transition-colors duration-200;
+  }
+  .btn-terracota { @apply bg-terracota text-white hover:bg-terracota-oscuro; }
+  .btn-bosque { @apply bg-bosque text-crema hover:bg-bosque-oscuro; }
+  .btn-claro { @apply bg-crema text-bosque hover:bg-arena; }
+  .btn-transparente { @apply border border-crema/70 bg-bosque/50 text-crema backdrop-blur-sm hover:bg-bosque; }
+
+  .etiqueta { @apply grid min-w-0 gap-1.5 text-sm font-bold text-tinta; }
+  .campo {
+    @apply min-h-12 w-full min-w-0 rounded-xl border border-borde bg-white px-4 py-2.5 text-base font-normal text-tinta outline-none transition-colors placeholder:text-tinta-suave/60 focus:border-bosque focus:ring-2 focus:ring-bosque/20;
+  }
+}

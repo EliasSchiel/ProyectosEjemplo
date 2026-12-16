@@ -1,0 +1,43 @@
+---
+import { sitio } from '../data/sitio';
+
+const preguntas = [
+  {
+    p: '¿Cuál es el horario de ingreso y salida?',
+    r: `El ingreso es desde las ${sitio.checkIn} y la salida hasta las ${sitio.checkOut}. Si llegás después de las 22 h, avisanos y te dejamos la llave en la cabaña.`,
+  },
+  {
+    p: '¿Cómo se confirma la reserva?',
+    r: `Con una seña del ${sitio.sena * 100} % por transferencia. El saldo se abona al ingresar, en efectivo o por transferencia.`,
+  },
+  {
+    p: '¿Cuántas noches como mínimo?',
+    r: `${sitio.minNoches} noches durante todo el año. En fines de semana largos, enero y julio, 3 noches.`,
+  },
+  {
+    p: '¿Qué pasa si tengo que cancelar?',
+    r: 'Si cancelás con más de 15 días de anticipación, la seña queda a favor para otra fecha dentro de los 12 meses.',
+  },
+  {
+    p: '¿Puedo ir con mi mascota?',
+    r: 'Sí, avisándonos al reservar. Pedimos que no suban a camas ni sillones y que estén con correa en los espacios comunes.',
+  },
+];
+---
+
+<section id="preguntas" class="seccion">
+  <div class="contenedor max-w-3xl">
+    <h2 class="titulo mb-8">Preguntas frecuentes</h2>
+    <div class="divide-y divide-borde border-y border-borde">
+      {preguntas.map((q) => (
+        <details class="group py-2">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+            {q.p}
+            <span class="text-2xl font-normal text-terracota transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="pb-4 text-tinta-suave">{q.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

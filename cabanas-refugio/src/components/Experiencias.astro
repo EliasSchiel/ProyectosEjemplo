@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+import Icono from './Icono.astro';
+
+const servicios = [
+  { icono: 'wifi', titulo: 'Wi-Fi por fibra', texto: 'Alcanza para trabajar y hacer videollamadas.' },
+  { icono: 'cafe', titulo: 'Desayuno regional', texto: 'Pan casero y dulces de la zona, en tu cabaña.' },
+  { icono: 'pileta', titulo: 'Pileta', texto: 'Abierta de noviembre a marzo, de 10 a 20 h.' },
+  { icono: 'toalla', titulo: 'Ropa blanca', texto: 'Sábanas, toallas y toallones de pileta.' },
+  { icono: 'auto', titulo: 'Estacionamiento', texto: 'Un lugar por cabaña dentro del complejo.' },
+  { icono: 'limpieza', titulo: 'Limpieza diaria', texto: 'Salvo que prefieras que no entremos.' },
+  { icono: 'fuego', titulo: 'Leña incluida', texto: 'Para el hogar y la parrilla, sin cargo.' },
+  { icono: 'huella', titulo: 'Mascotas', texto: 'Bienvenidas, avisando al reservar.' },
+];
+---
+
+<section id="experiencias" class="seccion">
+  <div class="contenedor">
+    <div class="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="volanta"><Icono nombre="hoja" /> Espacios del complejo</p>
+        <h2 class="titulo">Mucho más que una cabaña</h2>
+      </div>
+      <p class="text-lg text-tinta-suave lg:col-span-5">
+        Espacios comunes pensados para disfrutar sin apuro: pileta entre árboles, parrillas para compartir y jardines para no hacer nada.
+      </p>
+    </div>
+
+    <!-- Mosaico: una foto protagonista y tres secundarias -->
+    <div class="grid gap-5 md:grid-cols-12">
+      <figure class="group relative min-h-80 overflow-hidden rounded-3xl shadow-tarjeta md:col-span-7 md:row-span-2 md:min-h-[480px]">
+        <Image src={imagen('piscina.jpg')} alt="Pileta y solárium rodeados de árboles" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[640, 1024]} sizes="(min-width: 768px) 58vw, 100vw" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noche/90 to-transparent px-6 pt-16 pb-6 font-display text-2xl text-crema">Pileta y solárium</figcaption>
+      </figure>
+      <figure class="group relative aspect-[4/3] overflow-hidden rounded-3xl shadow-tarjeta md:col-span-5 md:aspect-auto md:min-h-[230px]">
+        <Image src={imagen('jardines.jpg')} alt="Jardines y senderos entre árboles nativos" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[480, 800]} sizes="(min-width: 768px) 42vw, 100vw" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noche/90 to-transparent px-5 pt-14 pb-5 font-display text-xl text-crema">Jardines y senderos</figcaption>
+      </figure>
+      <figure class="group relative aspect-[4/3] overflow-hidden rounded-3xl shadow-tarjeta md:col-span-5 md:aspect-auto md:min-h-[230px]">
+        <Image src={imagen('parrillas.jpg')} alt="Parrillas y pérgola de madera al aire libre" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[480, 800]} sizes="(min-width: 768px) 42vw, 100vw" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noche/90 to-transparent px-5 pt-14 pb-5 font-display text-xl text-crema">Parrillas para compartir</figcaption>
+      </figure>
+      <figure class="group relative h-72 overflow-hidden rounded-3xl shadow-tarjeta md:col-span-12 md:h-80">
+        <Image src={imagen('interiores.jpg')} alt="Interior de una cabaña con hogar a leña y ventanales al bosque" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[640, 1280]} sizes="100vw" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noche/90 to-transparent px-6 pt-16 pb-6 font-display text-2xl text-crema">Interiores cálidos, con hogar a leña</figcaption>
+      </figure>
+    </div>
+
+    <!-- Servicios incluidos -->
+    <div class="mt-20 rounded-3xl bg-arena p-8 md:p-12">
+      <h3 class="text-[28px]">Incluido en todas las estadías</h3>
+      <ul class="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        {servicios.map((s) => (
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-crema text-bosque"><Icono nombre={s.icono} class="size-6" /></span>
+            <span>
+              <strong class="block">{s.titulo}</strong>
+              <span class="text-[15px] leading-snug text-tinta-suave">{s.texto}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

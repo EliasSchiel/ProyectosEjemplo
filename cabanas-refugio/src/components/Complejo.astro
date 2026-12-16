@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+import Icono from './Icono.astro';
+
+const datos = [
+  { valor: '4', texto: 'cabañas independientes, de 2 a 6 personas' },
+  { valor: '3 ha', texto: 'de bosque y jardines para recorrer' },
+  { valor: '5 km', texto: 'al centro de Villa General Belgrano' },
+  { valor: '2014', texto: 'el año en que recibimos a los primeros huéspedes' },
+];
+---
+
+<section id="complejo" class="seccion">
+  <div class="contenedor grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
+    <div>
+      <p class="volanta"><Icono nombre="hoja" /> Sobre nosotros</p>
+      <h2 class="titulo">Un lugar para volver a lo esencial</h2>
+      <p class="bajada">
+        Somos Laura y Martín. Hace más de diez años dejamos la ciudad y construimos, de a una, cuatro cabañas en el
+        terreno donde vivimos. Las atendemos nosotros: te recibimos, te recomendamos dónde comer y qué caminatas
+        hacer según la época.
+      </p>
+      <p class="mt-4 max-w-2xl text-tinta-suave">
+        Cada cabaña está separada de las otras por árboles y jardín, así que se escuchan más los pájaros que los vecinos.
+      </p>
+
+      <dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-borde bg-borde">
+        {datos.map((d) => (
+          <div class="bg-white p-5">
+            <dt class="sr-only">{d.texto}</dt>
+            <dd class="font-display text-4xl font-semibold text-bosque">{d.valor}</dd>
+            <dd class="mt-1 text-[15px] leading-snug text-tinta-suave">{d.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- En escritorio la foto se estira hasta el alto del texto para que ambas columnas queden balanceadas -->
+    <div class="overflow-hidden rounded-3xl shadow-tarjeta lg:h-full">
+      <Image src={imagen('complejo.jpg')} alt="Galería de madera de una de las cabañas, rodeada de vegetación" class="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full" widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" />
+    </div>
+  </div>
+</section>

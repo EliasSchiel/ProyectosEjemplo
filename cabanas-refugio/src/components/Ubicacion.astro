@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { distancias, sitio } from '../data/sitio';
+import { linkWhatsApp } from '../lib/formato';
+import { imagen } from '../lib/imagenes';
+import Icono from './Icono.astro';
+
+const contacto = [
+  { icono: 'ubicacion', titulo: 'Dirección', texto: `${sitio.direccion}, ${sitio.localidad}` },
+  { icono: 'chat', titulo: 'WhatsApp', texto: sitio.whatsappVisible },
+  { icono: 'mail', titulo: 'Email', texto: sitio.email, href: `mailto:${sitio.email}` },
+  { icono: 'reloj', titulo: 'Atención', texto: sitio.horarioAtencion },
+  { icono: 'instagram', titulo: 'Instagram', texto: `@${sitio.instagram}`, href: sitio.instagramUrl },
+];
+---
+
+<section id="ubicacion" class="seccion bg-arena">
+  <div class="contenedor grid gap-10 lg:grid-cols-12 lg:gap-14">
+    <div class="lg:col-span-5">
+      <p class="volanta"><Icono nombre="ubicacion" /> Contacto y ubicación</p>
+      <h2 class="titulo">Estamos para recibirte</h2>
+
+      <ul class="mt-8 grid gap-5 rounded-3xl border border-borde/70 bg-crema p-6 shadow-tarjeta md:p-7">
+        {contacto.map((c) => (
+          <li class="flex gap-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-salvia-claro text-bosque"><Icono nombre={c.icono} /></span>
+            <span>
+              <span class="block text-sm font-bold text-tinta-suave">{c.titulo}</span>
+              {c.href ? <a href={c.href} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">{c.texto}</a> : <span>{c.texto}</span>}
+            </span>
+          </li>
+        ))}
+        <li>
+          <a href={linkWhatsApp(`¡Hola! Tengo una consulta sobre ${sitio.nombre}.`)} target="_blank" rel="noopener" class="btn btn-bosque mt-1 w-full">
+            <Icono nombre="chat" /> Escribinos por WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="grid gap-6 lg:col-span-7">
+      <div class="overflow-hidden rounded-3xl shadow-tarjeta">
+        <iframe
+          src={sitio.mapaEmbed}
+          title={`Mapa de ${sitio.localidad}`}
+          class="block aspect-[16/9] w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl border border-borde/70 bg-crema p-6">
+          <h3 class="text-xl">Distancias</h3>
+          <ul class="mt-3 divide-y divide-borde/70 text-[15px]">
+            {distancias.map((d) => (
+              <li class="flex justify-between gap-4 py-2.5"><span>{d.lugar}</span><strong class="text-bosque">{d.valor}</strong></li>
+            ))}
+          </ul>
+          <a href={sitio.mapaUrl} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 font-bold text-terracota underline-offset-4 hover:underline">
+            Cómo llegar <Icono nombre="externo" class="size-4" />
+          </a>
+        </div>
+        <div class="overflow-hidden rounded-3xl shadow-tarjeta">
+          <Image src={imagen('recepcion.jpg')} alt="Entrada del complejo rodeada de árboles" class="size-full min-h-56 object-cover" widths={[480, 800]} sizes="(min-width: 768px) 30vw, 100vw" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

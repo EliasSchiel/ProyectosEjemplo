@@ -1,0 +1,26 @@
+---
+import { sitio } from '../data/sitio';
+import Icono from './Icono.astro';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="bg-noche py-12 text-crema/80">
+  <div class="contenedor grid gap-8 md:grid-cols-3">
+    <div>
+      <p class="flex items-center gap-2 font-display text-xl text-crema"><Icono nombre="arbol" class="size-6" /> {sitio.nombre}</p>
+      <p class="mt-2 max-w-xs text-[15px]">Cuatro cabañas entre árboles en {sitio.localidad}.</p>
+    </div>
+    <div class="text-[15px]">
+      <p class="font-bold text-crema">Contacto</p>
+      <p class="mt-2">{sitio.direccion}</p>
+      <p>{sitio.whatsappVisible}</p>
+      <p>{sitio.email}</p>
+    </div>
+    <div class="text-[15px]">
+      <p class="font-bold text-crema">Sitio de demostración</p>
+      <p class="mt-2">El complejo, los nombres, los precios y los datos de contacto son ficticios.</p>
+    </div>
+  </div>
+  <div class="contenedor mt-10 border-t border-crema/15 pt-6 text-sm">© {anio} {sitio.nombre}</div>
+</footer>
