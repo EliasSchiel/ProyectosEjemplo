@@ -1,0 +1,184 @@
+@{
+    ViewData["Title"] = "Baño y peluquería";
+    ViewData["Description"] = "Baño y peluquería sin estrés para perros y gatos: turnos individuales, sin jaulas y con productos hipoalergénicos.";
+}
+
+  <!-- Hero Spa & Antes/Después Interactivo -->
+  <section id="spa-hero" class="relative overflow-hidden pt-gutter-xl pb-section-y bg-surface-container">
+    <div class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-secondary-container/40 blur-2xl animate-float-slow" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md hero-line-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">bathtub</span>
+            <span>Spa &amp; Peluquería sin estrés</span>
+          </span>
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance hero-line-1">
+            Un día de spa para ellos.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface text-pretty hero-sub">
+            Un poquito de agua, mucho cariño y una buena dosis de mimos. Trabajamos con turnos individuales, sin jaulas y con productos hipoalergénicos.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#personalizador-bano" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+              <span>Armar su baño ideal</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            </a>
+            <a asp-controller="Turnos" asp-action="Index" asp-route-servicio="BanoYPeluqueria" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+              <span>Reservar turno</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Before/After Slider -->
+        <div class="lg:col-span-7">
+          <div class="bg-surface-container-low p-gutter-md sm:p-gutter-lg rounded-xl shadow-md border border-outline-variant/40 relative">
+            <div class="flex items-center justify-between mb-gutter-sm px-gutter-xs">
+              <span class="font-label text-label-md text-primary flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">compare</span>
+                <span>Deslizá para ver la transformación</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant">Antes y después</span>
+            </div>
+            <div class="relative w-full h-72 sm:h-96 rounded-lg overflow-hidden select-none cursor-ew-resize">
+              <img src="~/img/spa-despues.webp" fetchpriority="high" alt="Mascota recién arreglada, limpia y feliz después del baño" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">Después</span>
+
+              <div id="before-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                <img src="~/img/spa-antes.webp" alt="Mascota antes del baño en Mimo Animal" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-gutter-md py-gutter-xs rounded-full bg-surface text-primary font-label text-label-sm shadow-sm">Antes</span>
+              </div>
+
+              <div id="before-divider" class="absolute top-0 bottom-0 w-1 bg-surface shadow-md pointer-events-none" style="left: 50%;">
+                <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center -translate-x-1/2 absolute top-1/2 -translate-y-1/2">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+                </div>
+              </div>
+              <input id="before-after-range" type="range" min="5" max="95" value="50" aria-label="Comparar foto antes y después" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiencia Paso a Paso Interactiva (Tabs) -->
+  <section class="py-section-y">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="text-center max-w-2xl mx-auto mb-gutter-xl reveal-on-scroll">
+        <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm">
+          Cómo vivimos cada baño.
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant">
+          Elegí cada etapa para conocer cómo cuidamos el ritmo y la comodidad de tu compañero.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center bg-surface-container-low rounded-xl p-gutter-lg sm:p-gutter-xl border border-outline-variant/40 shadow-sm">
+        <!-- Step Selector Tabs -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md" role="tablist" aria-label="Etapas del baño y peluquería">
+          <button type="button" role="tab" aria-selected="true" data-step="0" data-img="@Url.Content("~/img/spa-antes.webp")" data-alt="Mascota llegando al spa" data-badge="Etapa 1 · 10 min" data-title="Bienvenida sin apuros" data-desc="Antes de mojarla, nos tomamos unos minutos para que huela el espacio, conozca a Lucas y revisemos si tiene nudos, zonas sensibles o alergias." data-bullets="Sin jaulas de espera|Chequeo previo de oídos y piel" aria-controls="spa-step-panel" class="spa-step-btn text-left p-gutter-md rounded-lg bg-primary text-on-primary shadow-sm transition-all duration-micro-hover flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined mt-0.5" aria-hidden="true">door_open</span>
+            <div>
+              <p class="font-title text-title-md">1. Recibimos a tu mascota</p>
+              <p class="font-body text-body-sm opacity-90">Adaptación tranquila y revisión de piel y manto.</p>
+            </div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-step="1" data-img="@Url.Content("~/img/spa-bano.webp")" data-alt="Mascota disfrutando del baño con espuma" data-badge="Etapa 2 · 25 min" data-title="Baño tibio y masajes suaves" data-desc="Usamos agua templada y shampoos hipoalergénicos suaves para cuidar su manto, acompañados de masajes relajantes para que disfrute el momento." data-bullets="Cosmética suave sin parabenos|Limpieza delicada de almohadillas" aria-controls="spa-step-panel" class="spa-step-btn text-left p-gutter-md rounded-lg bg-surface text-on-surface border border-outline-variant/40 hover:bg-tertiary-container/40 transition-all duration-micro-hover flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined mt-0.5 text-primary" aria-hidden="true">bathtub</span>
+            <div>
+              <p class="font-title text-title-md text-primary">2. La mimamos y cuidamos</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Agua tibia, masajes suaves y cosmética natural.</p>
+            </div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-step="2" data-img="@Url.Content("~/img/spa-despues.webp")" data-alt="Mascota recién arreglada y feliz" data-badge="Etapa 3 · 25 min" data-title="Secado tranquilo y corte prolijo" data-desc="Secamos con bajo ruido y temperatura cuidada, cepillamos con paciencia y terminamos con el corte o retoque higiénico que necesite." data-bullets="Secadores silenciosos|Pañuelo de regalo al salir" aria-controls="spa-step-panel" class="spa-step-btn text-left p-gutter-md rounded-lg bg-surface text-on-surface border border-outline-variant/40 hover:bg-tertiary-container/40 transition-all duration-micro-hover flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined mt-0.5 text-primary" aria-hidden="true">auto_awesome</span>
+            <div>
+              <p class="font-title text-title-md text-primary">3. Se va limpia y renovada</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Secado silencioso, corte prolijo y pañuelo de regalo.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Dynamic Step Preview -->
+        <div id="spa-step-panel" role="tabpanel" aria-live="polite" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-center">
+          <div class="rounded-lg overflow-hidden h-64 sm:h-72 shadow-md">
+            <img id="spa-step-img" src="~/img/spa-antes.webp" alt="Mascota llegando al spa" class="w-full h-full object-cover transition-opacity duration-300">
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <span id="spa-step-badge" class="self-start px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Etapa 1 · 10 min</span>
+            <h3 id="spa-step-title" class="font-headline text-headline-md text-primary">Bienvenida sin apuros</h3>
+            <p id="spa-step-desc" class="font-body text-body-md text-on-surface text-pretty">
+              Antes de mojarla, nos tomamos unos minutos para que huela el espacio, conozca a Lucas y revisemos si tiene nudos, zonas sensibles o alergias.
+            </p>
+            <ul id="spa-step-list" class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span><span>Sin jaulas de espera</span></li>
+              <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span><span>Chequeo previo de oídos y piel</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector Interactivo de Servicio por Mascota -->
+  <section id="personalizador-bano" class="py-section-y bg-tertiary-container/40">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg">
+      <div class="bg-surface rounded-xl p-gutter-lg sm:p-gutter-2xl shadow-md border border-outline-variant/40 reveal-on-scroll">
+        <div class="text-center max-w-xl mx-auto mb-gutter-xl">
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary mb-gutter-xs">
+            Armá el turno ideal para tu mascota
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Seleccioná su tamaño y tipo de servicio para estimar la duración y completar el turno con esa selección.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-lg">
+            <div>
+              <p class="font-label text-label-md text-primary mb-gutter-sm">1. Tamaño o especie</p>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-size="Chico (hasta 10 kg)" data-duration="60 min" data-mascota="Perro" aria-pressed="true" class="size-opt px-gutter-md py-gutter-sm rounded-md border-2 border-primary bg-primary text-on-primary font-label text-label-md transition-colors">Perro chico</button>
+                <button type="button" data-size="Mediano (10 a 25 kg)" data-duration="75 min" data-mascota="Perro" aria-pressed="false" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Perro mediano</button>
+                <button type="button" data-size="Grande (+25 kg)" data-duration="95 min" data-mascota="Perro" aria-pressed="false" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Perro grande</button>
+                <button type="button" data-size="Gato (manejo suave)" data-duration="60 min" data-mascota="Gato" aria-pressed="false" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Gato</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-label text-label-md text-primary mb-gutter-sm">2. Tipo de cuidado</p>
+              <div class="flex flex-col gap-gutter-sm">
+                <button type="button" data-care="Baño completo + higiene" aria-pressed="true" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border-2 border-secondary bg-secondary-container/40 text-primary font-label text-label-md transition-colors">Baño completo (baño, secado, cepillado, uñas y oídos)</button>
+                <button type="button" data-care="Baño + corte de pelo" aria-pressed="false" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-secondary transition-colors">Baño completo + corte de pelo personalizado</button>
+                <button type="button" data-care="Deslanado y nutrición" aria-pressed="false" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-secondary transition-colors">Spa hidratante + deslanado suave</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Summary Card -->
+          <div class="bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-primary">
+              <span class="material-symbols-outlined icono-relleno" aria-hidden="true">pets</span>
+              <h3 class="font-title text-title-lg">Tu selección de spa</h3>
+            </div>
+            <div class="flex flex-col gap-gutter-xs py-gutter-sm border-y border-outline-variant/30">
+              <p class="font-body text-body-sm text-on-surface-variant">Mascota: <strong id="summary-size" class="text-primary">Chico (hasta 10 kg)</strong></p>
+              <p class="font-body text-body-sm text-on-surface-variant">Servicio: <strong id="summary-care" class="text-primary">Baño completo + higiene</strong></p>
+              <p class="font-body text-body-sm text-on-surface-variant">Duración estimada: <strong id="summary-duration" class="text-primary">60 min</strong></p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Incluye shampoo hipoalergénico, secado a temperatura cuidada y mimos durante toda la sesión.
+            </p>
+            <a id="spa-turno-btn" data-base="@Url.Action("Index", "Turnos")" href="@Url.Action("Index", "Turnos", new { servicio = ServicioTurno.BanoYPeluqueria, mascota = TipoMascota.Perro, detalle = "Chico (hasta 10 kg) · Baño completo + higiene · 60 min" })" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+              <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              <span>Continuar con el turno</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

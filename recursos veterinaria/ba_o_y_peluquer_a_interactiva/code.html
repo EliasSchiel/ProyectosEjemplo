@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baño y Peluquería Interactiva — Mimo Animal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'verde-salvia': '#A9B9A0',
+        'verde-profundo': '#344C40',
+        'crema': '#F8F4EC',
+        'beige': '#E8E1D5',
+        'durazno': '#E9B5A0',
+        'coral': '#D68B69',
+        'marron-oscuro': '#514B43',
+        'primary': '#344C40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDE9D9',
+        'on-primary-container': '#082016',
+        'secondary': '#D68B69',
+        'on-secondary': '#1F1B14',
+        'secondary-container': '#E9B5A0',
+        'on-secondary-container': '#351000',
+        'tertiary': '#A9B9A0',
+        'on-tertiary': '#121F0E',
+        'tertiary-container': '#D7E8CD',
+        'on-tertiary-container': '#121F0E',
+        'surface': '#F8F4EC',
+        'surface-container-low': '#F9EFE4',
+        'surface-container': '#E8E1D5',
+        'surface-container-high': '#EBE1D6',
+        'surface-container-highest': '#DDD5C7',
+        'on-surface': '#514B43',
+        'on-surface-variant': '#4C463E',
+        'outline': '#7D766D',
+        'outline-variant': '#CEC5BB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '28px',
+        'xl': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-y': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'micro-hover': '180ms',
+        'card-lift': '320ms',
+        'reveal-enter': '650ms',
+        'drawer-slide': '350ms',
+        'float-ambient': '5000ms',
+      },
+      transitionDelay: {
+        'micro-hover': '0ms',
+        'card-lift': '0ms',
+        'reveal-enter': '0ms',
+        'drawer-slide': '0ms',
+        'float-ambient': '0ms',
+      },
+      transitionTimingFunction: {
+        'micro-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'float-ambient': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&amp;family=Commissioner:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes lineReveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    @keyframes pawPulse { 0%, 100% { opacity: 0.25; transform: scale(0.95); } 50% { opacity: 0.6; transform: scale(1.06); } }
+    @keyframes wagTail { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+    .hero-line-1 { animation: lineReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both; }
+    .hero-sub { animation: lineReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both; }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-paw-1 { animation: pawPulse 4.2s ease-in-out 0s infinite; }
+    .animate-paw-2 { animation: pawPulse 4.2s ease-in-out 0.9s infinite; }
+    .animate-wag { transform-box: fill-box; transform-origin: bottom left; animation: wagTail 2.4s ease-in-out infinite; }
+    .reveal-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    .nav-link-animated { position: relative; }
+    .nav-link-animated::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+      background-color: #D68B69; transform: scaleX(0); transform-origin: left;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); border-radius: 9999px;
+    }
+    .nav-link-animated:hover::after, .nav-link-animated:focus-visible::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+
+  <!-- Sticky Header (Shared Shell) -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-colors duration-card-lift">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <a href="../mimo-animal/MimoAnimalLanding.html#inicio" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm transition-transform duration-micro-hover group-hover:scale-105 group-hover:-rotate-6">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <ellipse cx="16" cy="20.5" rx="6.5" ry="5" fill="currentColor"></ellipse>
+            <circle cx="9.5" cy="12" r="2.6" fill="currentColor"></circle>
+            <circle cx="15" cy="9.5" r="2.6" fill="currentColor"></circle>
+            <circle cx="21" cy="10.5" r="2.6" fill="currentColor"></circle>
+            <circle cx="24.5" cy="15.5" r="2.3" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg text-primary leading-none tracking-tight">Mimo Animal</span>
+          <span class="font-label text-label-sm text-on-surface-variant leading-tight">Veterinaria &amp; Estética</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../mimo-animal/MimoAnimalLanding.html#inicio" class="nav-link-animated font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-micro-hover">Inicio</a>
+        <a href="../mimo-animal/MimoAnimalLanding.html#nosotros" class="nav-link-animated font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-micro-hover">Nosotros</a>
+        <a href="../atencion-veterinaria/AtencionVeterinaria.html" class="nav-link-animated font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-micro-hover">Servicios</a>
+        <a href="#spa-hero" aria-current="page" class="nav-link-animated font-label text-label-lg text-primary font-semibold">Baño y peluquería</a>
+        <a href="../mimo-animal/MimoAnimalLanding.html#galeria" class="nav-link-animated font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-micro-hover">Galería</a>
+        <a href="../turnos-contacto/TurnosYContacto.html" class="nav-link-animated font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-micro-hover">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../turnos-contacto/TurnosYContacto.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover ease-micro-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Solicitar turno</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary">
+          <span id="mobile-menu-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-outline-variant/40 bg-surface px-gutter-lg py-gutter-lg">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-md">
+        <a href="../mimo-animal/MimoAnimalLanding.html#inicio" class="font-label text-label-lg text-on-surface py-gutter-xs">Inicio</a>
+        <a href="../atencion-veterinaria/AtencionVeterinaria.html" class="font-label text-label-lg text-on-surface py-gutter-xs">Atención veterinaria</a>
+        <a href="#spa-hero" class="font-label text-label-lg text-primary font-semibold py-gutter-xs">Baño y peluquería</a>
+        <a href="../turnos-contacto/TurnosYContacto.html" class="font-label text-label-lg text-on-surface py-gutter-xs">Turnos y contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Spa & Antes/Después Interactivo -->
+    <section id="spa-hero" class="relative overflow-hidden pt-gutter-xl pb-section-y bg-surface-container">
+      <div class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-secondary-container/40 blur-2xl animate-float-slow" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md hero-line-1">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bathtub</span>
+              <span data-design-text-token="label-md">Spa &amp; Peluquería sin estrés</span>
+            </span>
+            <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance hero-line-1" data-design-text-token="display-lg">
+              Un día de spa para ellos.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface text-pretty hero-sub" data-design-text-token="body-lg">
+              Un poquito de agua, mucho cariño y una buena dosis de mimos. Trabajamos con turnos individuales, sin jaulas y con productos hipoalergénicos.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#personalizador-bano" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+                <span data-design-text-token="label-lg">Armar su baño ideal</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              </a>
+              <a href="../turnos-contacto/TurnosYContacto.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+                <span data-design-text-token="label-lg">Reservar turno</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Before/After Slider -->
+          <div class="lg:col-span-7">
+            <div class="bg-surface-container-low p-gutter-md sm:p-gutter-lg rounded-xl shadow-md border border-outline-variant/40 relative">
+              <div class="flex items-center justify-between mb-gutter-sm px-gutter-xs">
+                <span class="font-label text-label-md text-primary flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">compare</span>
+                  <span>Deslizá para ver la transformación</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant">Antes y después</span>
+              </div>
+              <div class="relative w-full h-72 sm:h-96 rounded-lg overflow-hidden select-none cursor-ew-resize">
+                <img src="images/image_1.png" alt="Mascota recién arreglada, limpia y feliz después del baño" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute top-3 right-3 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">Después</span>
+
+                <div id="before-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                  <img src="images/image_2.png" alt="Mascota antes del baño en Mimo Animal" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-gutter-md py-gutter-xs rounded-full bg-surface text-primary font-label text-label-sm shadow-sm">Antes</span>
+                </div>
+
+                <div id="before-divider" class="absolute top-0 bottom-0 w-1 bg-surface shadow-md pointer-events-none" style="left: 50%;">
+                  <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center -translate-x-1/2 absolute top-1/2 -translate-y-1/2">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+                  </div>
+                </div>
+                <input id="before-after-range" type="range" min="5" max="95" value="50" aria-label="Comparar foto antes y después" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia Paso a Paso Interactiva (Tabs) -->
+    <section class="py-section-y">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="text-center max-w-2xl mx-auto mb-gutter-xl reveal-on-scroll">
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm" data-design-text-token="display-md">
+            Cómo vivimos cada baño.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Elegí cada etapa para conocer cómo cuidamos el ritmo y la comodidad de tu compañero.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center bg-surface-container-low rounded-xl p-gutter-lg sm:p-gutter-xl border border-outline-variant/40 shadow-sm">
+          <!-- Step Selector Tabs -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md" role="tablist" aria-label="Etapas del baño y peluquería">
+            <button type="button" role="tab" aria-selected="true" data-step="0" class="spa-step-btn text-left p-gutter-md rounded-lg bg-primary text-on-primary shadow-sm transition-all duration-micro-hover flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined mt-0.5" aria-hidden="true">door_open</span>
+              <div>
+                <p class="font-title text-title-md">1. Recibimos a tu mascota</p>
+                <p class="font-body text-body-sm opacity-90">Adaptación tranquila y revisión de piel y manto.</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-step="1" class="spa-step-btn text-left p-gutter-md rounded-lg bg-surface text-on-surface border border-outline-variant/40 hover:bg-tertiary-container/40 transition-all duration-micro-hover flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined mt-0.5 text-primary" aria-hidden="true">bathtub</span>
+              <div>
+                <p class="font-title text-title-md text-primary">2. La mimamos y cuidamos</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Agua tibia, masajes suaves y cosmética natural.</p>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-step="2" class="spa-step-btn text-left p-gutter-md rounded-lg bg-surface text-on-surface border border-outline-variant/40 hover:bg-tertiary-container/40 transition-all duration-micro-hover flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined mt-0.5 text-primary" aria-hidden="true">auto_awesome</span>
+              <div>
+                <p class="font-title text-title-md text-primary">3. Se va limpia y renovada</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Secado silencioso, corte prolijo y pañuelo de regalo.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Dynamic Step Preview -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-center">
+            <div class="rounded-lg overflow-hidden h-64 sm:h-72 shadow-md">
+              <img id="spa-step-img" src="images/image_2.png" alt="Mascota llegando al spa de Mimo Animal" class="w-full h-full object-cover transition-opacity duration-300">
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span id="spa-step-badge" class="self-start px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Etapa 1 · 10 min</span>
+              <h3 id="spa-step-title" class="font-headline text-headline-md text-primary">Bienvenida sin apuros</h3>
+              <p id="spa-step-desc" class="font-body text-body-md text-on-surface text-pretty">
+                Antes de mojarlo, nos tomamos unos minutos para que huela el espacio, conozca a Lucas y revisemos si tiene nudos, zonas sensibles o alergias.
+              </p>
+              <ul id="spa-step-list" class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span><span>Sin jaulas de espera</span></li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span><span>Chequeo previo de oídos y piel</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector Interactivo de Servicio por Mascota -->
+    <section id="personalizador-bano" class="py-section-y bg-tertiary-container/40">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg">
+        <div class="bg-surface rounded-xl p-gutter-lg sm:p-gutter-2xl shadow-md border border-outline-variant/40 reveal-on-scroll">
+          <div class="text-center max-w-xl mx-auto mb-gutter-xl">
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary mb-gutter-xs" data-design-text-token="display-md">
+              Armá el turno ideal para tu mascota
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Seleccioná su tamaño y tipo de servicio para estimar la duración y preparar la reserva por WhatsApp.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+            <div class="flex flex-col gap-gutter-lg">
+              <div>
+                <p class="font-label text-label-md text-primary mb-gutter-sm">1. Tamaño o especie</p>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-size="Chico (hasta 10 kg)" data-duration="60 min" class="size-opt px-gutter-md py-gutter-sm rounded-md border-2 border-primary bg-primary text-on-primary font-label text-label-md transition-colors">Perro chico</button>
+                  <button type="button" data-size="Mediano (10 a 25 kg)" data-duration="75 min" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Perro mediano</button>
+                  <button type="button" data-size="Grande (+25 kg)" data-duration="95 min" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Perro grande</button>
+                  <button type="button" data-size="Gato (manejo suave)" data-duration="60 min" class="size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors">Gato</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-label text-label-md text-primary mb-gutter-sm">2. Tipo de cuidado</p>
+                <div class="flex flex-col gap-gutter-sm">
+                  <button type="button" data-care="Baño completo + higiene" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border-2 border-secondary bg-secondary-container/40 text-primary font-label text-label-md transition-colors">Baño completo (baño, secado, cepillado, uñas y oídos)</button>
+                  <button type="button" data-care="Baño + corte de pelo" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-secondary transition-colors">Baño completo + corte de pelo personalizado</button>
+                  <button type="button" data-care="Deslanado y nutrición" class="care-opt text-left px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-secondary transition-colors">Spa hidratante + deslanado suave</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Summary Card -->
+            <div class="bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm text-primary">
+                <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+                <h3 class="font-title text-title-lg">Tu selección de spa</h3>
+              </div>
+              <div class="flex flex-col gap-gutter-xs py-gutter-sm border-y border-outline-variant/30">
+                <p class="font-body text-body-sm text-on-surface-variant">Mascota: <strong id="summary-size" class="text-primary">Chico (hasta 10 kg)</strong></p>
+                <p class="font-body text-body-sm text-on-surface-variant">Servicio: <strong id="summary-care" class="text-primary">Baño completo + higiene</strong></p>
+                <p class="font-body text-body-sm text-on-surface-variant">Duración estimada: <strong id="summary-duration" class="text-primary">60 min</strong></p>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Incluye shampoo hipoalergénico, secado a temperatura cuidada y mimos durante toda la sesión.
+              </p>
+              <a id="spa-wa-btn" href="https://wa.me/5491155550192?text=%C2%A1Hola%20Mimo%20Animal!%20Quisiera%20reservar%20un%20turno%20de%20Ba%C3%B1o%20y%20peluquer%C3%ADa." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                <span>Reservar baño por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Shared Shell) -->
+  <footer class="bg-primary text-on-primary pt-gutter-2xl pb-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-display text-title-lg text-on-primary">Mimo Animal</span>
+        <span class="font-body text-body-sm text-primary-container">· Veterinaria &amp; Estética</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-primary-container">
+        <a href="../mimo-animal/MimoAnimalLanding.html" class="hover:text-secondary transition-colors">Inicio</a>
+        <a href="../atencion-veterinaria/AtencionVeterinaria.html" class="hover:text-secondary transition-colors">Atención veterinaria</a>
+        <a href="../turnos-contacto/TurnosYContacto.html" class="hover:text-secondary transition-colors">Turnos y contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="4dbaed40d79ebeb5===../../images/spa_before.jpg|||8aade660efde5aa4===../../images/spa_bath.jpg|||0a197a4b7d6722f8===../../images/spa_after.jpg">
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      if (menuBtn && mobileMenu && menuIcon) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); menuIcon.textContent = 'close'; }
+          else { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); menuIcon.textContent = 'menu'; }
+        });
+      }
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => obs.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Before / After Slider
+      const range = document.getElementById('before-after-range');
+      const clip = document.getElementById('before-clip');
+      const divider = document.getElementById('before-divider');
+      if (range && clip && divider) {
+        range.addEventListener('input', (e) => {
+          const val = e.target.value;
+          clip.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+          divider.style.left = `${val}%`;
+        });
+      }
+
+      // 3-Step Spa Tabs
+      const stepsData = [
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHxPmXgL2dVYGS-7YhFQ4Tt1BUTpJyRFxA8s7jr4QVCTI-UV4SfcoLK390uZwa5TGglCIBv3VtbMl5_zluymS7N62XwjRCjgX4tC1G0AmRRrE-G1P12ogdxZcDx-9fahOogu60vhG3x0p1CXstR2bEZDpSDxHRzLodl-NhI_5OTxZ6xlePtPnpMwCb-KWjUw8ANIrwFSFl0aFcm8xrrOzeANjIbhFc-QlmrDmR0LLQR1by-pE',
+          badge: 'Etapa 1 · 10 min',
+          title: 'Bienvenida sin apuros',
+          desc: 'Antes de mojarlo, nos tomamos unos minutos para que huela el espacio, conozca a Lucas y revisemos si tiene nudos, zonas sensibles o alergias.',
+          bullets: ['Sin jaulas de espera', 'Chequeo previo de oídos y piel']
+        },
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDDQe2O_U13mG03R232MVeh3gmuH-QMneCSITyzdmD_bcIF3UVLBG10aKbUqnnYBTCNLpa2FyfJJYKD-1vspidmeb17ijQFpKqcHmtpFgFy7sSBs82dSTF7MzHhmbCg9X7trwo_OoMMPd2P4gqr0N11qRf1xP_xs4XwNsHy0HgeA4SLdwmXwjx_3rYAyr0KN6i9kv55caDzizjKQ5tIxMWlksCD00riyajmLQ8fwnyiiT4w',
+          badge: 'Etapa 2 · 25 min',
+          title: 'Baño tibio y masajes suaves',
+          desc: 'Usamos agua templada y shampoos hipoalergénicos suaves para cuidar su manto, acompañados de masajes relajantes para que disfrute el momento.',
+          bullets: ['Cosmética suave sin parabenos', 'Limpieza delicada de almohadillas']
+        },
+        {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB3cNXEmmRl2akO51sw2H4a4tqQSZ3xl8tiUBRbMCwbsD2-kgCfQWE17dltYI0m9GXwvxO3ljOcRYTDJsw7UVVAWbJImuS305juvtzaq_sK81QE9ufY2QXiSo11U7RVshxrYQ4kVDtLreJVCX0PRkoUglKp7BKxLYVolN7HJ9_8uc0kFPVHyqFtZKDvbKAUH07-gYIMK9nwUyTovgWPfn-xoYVo-W_j7LAaOv9Zk3IOApKfNQ',
+          badge: 'Etapa 3 · 25 min',
+          title: 'Secado tranquilo y corte prolijo',
+          desc: 'Secamos con bajo ruido y temperatura cuidada, cepillamos con paciencia y terminamos con el corte o retoque higiénico que necesite.',
+          bullets: ['Secadores silenciosos', 'Pañuelo de regalo al salir']
+        }
+      ];
+      const stepBtns = document.querySelectorAll('.spa-step-btn');
+      const stepImg = document.getElementById('spa-step-img');
+      const stepBadge = document.getElementById('spa-step-badge');
+      const stepTitle = document.getElementById('spa-step-title');
+      const stepDesc = document.getElementById('spa-step-desc');
+      const stepList = document.getElementById('spa-step-list');
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.step);
+          const data = stepsData[idx];
+          stepBtns.forEach((b, i) => {
+            if (i === idx) {
+              b.className = 'spa-step-btn text-left p-gutter-md rounded-lg bg-primary text-on-primary shadow-sm transition-all duration-micro-hover flex items-start gap-gutter-md';
+              b.setAttribute('aria-selected', 'true');
+            } else {
+              b.className = 'spa-step-btn text-left p-gutter-md rounded-lg bg-surface text-on-surface border border-outline-variant/40 hover:bg-tertiary-container/40 transition-all duration-micro-hover flex items-start gap-gutter-md';
+              b.setAttribute('aria-selected', 'false');
+            }
+          });
+          if (stepImg) stepImg.src = data.img;
+          if (stepBadge) stepBadge.textContent = data.badge;
+          if (stepTitle) stepTitle.textContent = data.title;
+          if (stepDesc) stepDesc.textContent = data.desc;
+          if (stepList) {
+            stepList.innerHTML = data.bullets.map((item) => `<li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">check_circle</span><span>${item}</span></li>`).join('');
+          }
+        });
+      });
+
+      // Interactive Spa Customizer
+      let selectedSize = 'Chico (hasta 10 kg)';
+      let selectedDuration = '60 min';
+      let selectedCare = 'Baño completo + higiene';
+      const sumSize = document.getElementById('summary-size');
+      const sumCare = document.getElementById('summary-care');
+      const sumDur = document.getElementById('summary-duration');
+      const waBtn = document.getElementById('spa-wa-btn');
+
+      function updateSpaSummary() {
+        if (sumSize) sumSize.textContent = selectedSize;
+        if (sumCare) sumCare.textContent = selectedCare;
+        if (sumDur) sumDur.textContent = selectedDuration;
+        if (waBtn) {
+          const msg = `¡Hola Mimo Animal! Quisiera reservar un turno de Baño y peluquería — Tamaño: ${selectedSize}, Servicio: ${selectedCare}.`;
+          waBtn.href = `https://wa.me/5491155550192?text=${encodeURIComponent(msg)}`;
+        }
+      }
+
+      document.querySelectorAll('.size-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSize = btn.dataset.size;
+          selectedDuration = btn.dataset.duration;
+          document.querySelectorAll('.size-opt').forEach((b) => {
+            b.className = b === btn
+              ? 'size-opt px-gutter-md py-gutter-sm rounded-md border-2 border-primary bg-primary text-on-primary font-label text-label-md transition-colors'
+              : 'size-opt px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-primary transition-colors';
+          });
+          updateSpaSummary();
+        });
+      });
+
+      document.querySelectorAll('.care-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCare = btn.dataset.care;
+          document.querySelectorAll('.care-opt').forEach((b) => {
+            b.className = b === btn
+              ? 'care-opt text-left px-gutter-md py-gutter-sm rounded-md border-2 border-secondary bg-secondary-container/40 text-primary font-label text-label-md transition-colors'
+              : 'care-opt text-left px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-secondary transition-colors';
+          });
+          updateSpaSummary();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

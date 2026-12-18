@@ -1,0 +1,8 @@
+@using MimoAnimal
+@using MimoAnimal.Models
+@using MimoAnimal.Options
+@using MimoAnimal.Services
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@* Disponibles en todas las vistas: datos del negocio (appsettings.json) y armado de links de WhatsApp. *@
+@inject NegocioOptions Negocio
+@inject EnlaceWhatsApp WhatsApp

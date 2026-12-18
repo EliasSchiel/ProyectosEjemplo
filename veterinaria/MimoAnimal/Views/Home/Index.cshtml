@@ -1,0 +1,683 @@
+@{
+    // Página de inicio. Las secciones de turnos y contacto son vistas parciales compartidas con /turnos.
+}
+
+  <!-- 3. HERO -->
+  <section id="inicio" class="relative overflow-hidden pt-gutter-xl pb-section-y lg:pt-gutter-2xl">
+    <!-- Organic background blobs -->
+    <div class="pointer-events-none absolute -top-16 -right-24 w-96 h-96 rounded-full bg-tertiary-container/60 blur-2xl animate-float-slow" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-secondary-container/45 blur-2xl animate-float-reverse" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <!-- Visual Pill Tags -->
+          <div class="flex flex-wrap items-center gap-gutter-sm hero-line-1">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">stethoscope</span>
+              <span>Atención veterinaria</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bathtub</span>
+              <span>Baño y peluquería</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md icono-relleno" aria-hidden="true">favorite</span>
+              <span>Amor por los animales</span>
+            </span>
+          </div>
+
+          <!-- Main Headline (Progressive line entrance) -->
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance">
+            <span class="block hero-line-1">Su bienestar es</span>
+            <span class="block hero-line-2">nuestro mayor cariño.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty hero-sub">
+            Cuidamos su salud, acompañamos su crecimiento y los mimamos como se merecen.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-wrap items-center gap-gutter-md hero-actions">
+            <a href="#turnos" class="group inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover ease-micro-hover hover:-translate-y-1 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Solicitá un turno</span>
+              <span class="material-symbols-outlined transition-transform duration-micro-hover group-hover:translate-x-1" aria-hidden="true">pets</span>
+            </a>
+            <a href="#servicios" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-micro-hover ease-micro-hover hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span>Conocé nuestros servicios</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Editorial Photography + Floating Accents -->
+        <div class="lg:col-span-6 relative hero-photo">
+          <!-- Decorative organic SVG frame behind photo -->
+          <svg class="pointer-events-none absolute -top-6 -left-6 w-28 h-28 text-verde-salvia/60 animate-float-slow" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <path d="M62 10C90 12 110 34 108 62C106 92 84 112 56 108C26 104 8 82 12 52C16 24 34 8 62 10Z"></path>
+          </svg>
+
+          <div class="relative rounded-xl overflow-hidden shadow-lg border-4 border-surface-container-low bg-surface-container">
+            <img src="~/img/hero-veterinaria.webp" fetchpriority="high" alt="Veterinario de Mimo Animal cuidando con cariño a un perro golden retriever y un gato atigrado" class="w-full h-80 sm:h-96 lg:h-[460px] object-cover transition-transform duration-700 ease-reveal-enter hover:scale-105">
+          </div>
+
+          <!-- Floating warm badge -->
+          <div class="hidden sm:flex items-center gap-gutter-sm bg-surface-container-low px-gutter-lg py-gutter-md rounded-lg shadow-md border border-outline-variant/40 absolute -bottom-5 -left-4 animate-float-slow">
+            <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined icono-relleno" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-primary leading-tight">Cuidado integral</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Salud clínica y spa animal</p>
+            </div>
+          </div>
+
+          <!-- Floating paw trail -->
+          <div class="pointer-events-none absolute -top-4 right-4 flex gap-gutter-sm text-coral" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg animate-paw-1 icono-relleno">pets</span>
+            <span class="material-symbols-outlined text-title-md animate-paw-2 translate-y-2 icono-relleno">pets</span>
+            <span class="material-symbols-outlined text-body-lg animate-paw-3 icono-relleno">pets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECCIÓN DE PRESENTACIÓN (NOSOTROS) -->
+  <section id="nosotros" class="py-section-y bg-surface-container-low relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
+        <!-- Asymmetric layered photos -->
+        <div class="lg:col-span-6 relative reveal-photo">
+          <div class="grid grid-cols-12 gap-gutter-md items-end">
+            <div class="col-span-8 rounded-xl overflow-hidden shadow-md border-4 border-surface">
+              <img src="~/img/equipo.webp" loading="lazy" alt="Equipo de Mimo Animal sonriendo en la clínica veterinaria" class="w-full h-72 sm:h-80 object-cover transition-transform duration-card-lift hover:scale-105">
+            </div>
+            <div class="col-span-4 rounded-lg overflow-hidden shadow-md border-4 border-surface -mb-6">
+              <img src="~/img/perro-atento.webp" loading="lazy" alt="Perrito curioso mirando atento en Mimo Animal" class="w-full h-44 sm:h-52 object-cover transition-transform duration-card-lift hover:scale-105">
+            </div>
+          </div>
+
+          <!-- Highlight quote card -->
+          <div class="mt-gutter-xl sm:mt-gutter-lg bg-tertiary-container text-on-tertiary-container rounded-lg p-gutter-lg shadow-sm flex items-center gap-gutter-md max-w-md animate-float-reverse">
+            <span class="material-symbols-outlined text-headline-md shrink-0 icono-relleno" aria-hidden="true">pets</span>
+            <p class="font-title text-title-md text-pretty">
+              "Cada patita tiene una historia. Nos encanta ser parte de ella."
+            </p>
+          </div>
+        </div>
+
+        <!-- Narrative & 3 Attributes -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg reveal-on-scroll">
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance">
+            Mucho más que una veterinaria.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty">
+            En Mimo Animal creemos que cada mascota merece atención, respeto y mucho cariño. Por eso reunimos en un mismo lugar profesionales comprometidos con su salud y un espacio dedicado a su higiene y bienestar.
+          </p>
+
+          <!-- 3 Attributes Stagger -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+            <div class="bg-surface rounded-md p-gutter-md border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined icono-relleno" aria-hidden="true">favorite</span>
+              </div>
+              <h3 class="font-title text-title-md text-primary">Atención con cariño</h3>
+            </div>
+
+            <div class="bg-surface rounded-md p-gutter-md border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 class="font-title text-title-md text-primary">Profesionales comprometidos</h3>
+            </div>
+
+            <div class="bg-surface rounded-md p-gutter-md border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1">
+              <div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">spa</span>
+              </div>
+              <h3 class="font-title text-title-md text-primary">Un espacio pensado para ellos</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECCIÓN DE SERVICIOS -->
+  <section id="servicios" class="py-section-y relative">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="text-center max-w-2xl mx-auto mb-gutter-2xl reveal-on-scroll">
+        <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-md">
+          Todo lo que necesitan, en un solo lugar.
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Dos áreas pensadas para cuidar su salud clínica y disfrutar de un momento de relax e higiene sin estrés.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+        <!-- Servicio 1: Atención veterinaria -->
+        <article class="service-card reveal-on-scroll bg-surface-container rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="rounded-lg overflow-hidden h-64 sm:h-72 bg-surface">
+              <img src="~/img/consulta-veterinaria.webp" loading="lazy" alt="Profesional veterinario examinando cariñosamente a un perro con estetoscopio" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <header class="flex items-center gap-gutter-md">
+              <div class="service-icon-wrap w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 transition-transform duration-micro-hover">
+                <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-primary">Atención veterinaria</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Clínica general y medicina preventiva</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              Porque su salud es lo primero. Los acompañamos con atención profesional, prevención y seguimiento en cada etapa de su vida.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" aria-label="Prestaciones de atención veterinaria">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Consultas veterinarias</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Vacunación</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Controles de salud</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Desparasitación</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface sm:col-span-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Orientación y prevención</span>
+              </li>
+            </ul>
+          </div>
+          <footer>
+            <a href="#turnos" data-service-select="ConsultaVeterinaria" class="service-cta-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span>Consultar atención veterinaria</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Servicio 2: Baño y peluquería -->
+        <article class="service-card reveal-on-scroll bg-tertiary-container/60 rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col justify-between gap-gutter-lg" style="transition-delay: 120ms;">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="rounded-lg overflow-hidden h-64 sm:h-72 bg-surface">
+              <img src="~/img/peluqueria-salon.webp" loading="lazy" alt="Perro limpio y recién peinado en el salón de peluquería de Mimo Animal" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <header class="flex items-center gap-gutter-md">
+              <div class="service-icon-wrap w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 transition-transform duration-micro-hover">
+                <span class="material-symbols-outlined" aria-hidden="true">content_cut</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-primary">Baño y peluquería</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Estética y bienestar sin estrés</p>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              Un momento de cuidado y mimos para que vuelvan a casa limpios, cómodos y felices.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" aria-label="Prestaciones de baño y peluquería">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Baño</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Secado</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Cepillado</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Corte de pelo</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface sm:col-span-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>Higiene general</span>
+              </li>
+            </ul>
+          </div>
+          <footer>
+            <a asp-controller="Peluqueria" asp-action="Index" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Conocer el servicio</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECCIÓN ESPECIAL: BAÑO Y PELUQUERÍA -->
+  <section id="bano-peluqueria" class="py-section-y bg-surface-container relative overflow-hidden">
+    <!-- Floating decorative organic ring -->
+    <div class="pointer-events-none absolute -right-16 top-16 w-64 h-64 rounded-full border-8 border-secondary-container/50 animate-float-slow" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
+        <!-- Left: Editorial Copy, 3 Steps, CTA -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg reveal-on-scroll">
+          <div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md mb-gutter-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">spark</span>
+              <span>Spa &amp; Peluquería</span>
+            </span>
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm">
+              Un día de spa para ellos.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface text-pretty">
+              Un poquito de agua, mucho cariño y una buena dosis de mimos.
+            </p>
+          </div>
+
+          <!-- 3 Steps -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md bg-surface-container-low p-gutter-md rounded-lg border border-outline-variant/40 shadow-sm transition-transform duration-micro-hover hover:translate-x-1">
+              <div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">door_open</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-primary">Recibimos a tu mascota</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Evaluamos su pelaje y la recibimos con calma para que se sienta segura.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md bg-surface-container-low p-gutter-md rounded-lg border border-outline-variant/40 shadow-sm transition-transform duration-micro-hover hover:translate-x-1">
+              <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">bathtub</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-primary">La mimamos y cuidamos</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Agua tibia, productos hipoalergénicos, secado suave y cepillado paciente.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md bg-surface-container-low p-gutter-md rounded-lg border border-outline-variant/40 shadow-sm transition-transform duration-micro-hover hover:translate-x-1">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-primary">Se va limpia y renovada</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Pelaje suave, corte prolijo y lista para volver feliz a casa.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <a href="#turnos" data-service-select="BanoYPeluqueria" class="service-cta-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Reservar baño</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Magazine Photo Collage + Interactive Antes/Después Slider -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg reveal-photo">
+          <!-- Interactive Before / After Comparison Slider -->
+          <div class="bg-surface-container-low p-gutter-md rounded-xl shadow-md border border-outline-variant/40">
+            <div class="flex items-center justify-between mb-gutter-sm px-gutter-xs">
+              <span class="font-label text-label-md text-primary">Deslizá para ver el cambio</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Antes y después del spa</span>
+            </div>
+            <div id="before-after-container" class="relative w-full h-72 sm:h-80 rounded-lg overflow-hidden select-none cursor-ew-resize">
+              <!-- After Image (Full background) -->
+              <img src="~/img/spa-despues.webp" loading="lazy" alt="Mascota recién arreglada, limpia y feliz después del baño" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">Después</span>
+
+              <!-- Before Image (Clipped) -->
+              <div id="before-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                <img src="~/img/spa-antes.webp" loading="lazy" alt="Mascota antes del baño en Mimo Animal" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-gutter-md py-gutter-xs rounded-full bg-surface text-primary font-label text-label-sm shadow-sm">Antes</span>
+              </div>
+
+              <!-- Divider Handle -->
+              <div id="before-divider" class="absolute top-0 bottom-0 w-1 bg-surface shadow-md pointer-events-none" style="left: 50%;">
+                <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center -translate-x-1/2 absolute top-1/2 -translate-y-1/2">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+                </div>
+              </div>
+
+              <!-- Accessible range input -->
+              <input id="before-after-range" type="range" min="5" max="95" value="50" aria-label="Comparar foto antes y después del baño" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+            </div>
+          </div>
+
+          <!-- 3-Stage Mini Magazine Strip -->
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <figure class="rounded-lg overflow-hidden bg-surface-container-low shadow-sm border border-outline-variant/30 group">
+              <div class="overflow-hidden h-28 sm:h-36">
+                <img src="~/img/spa-antes.webp" loading="lazy" alt="Mascota antes del baño" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              </div>
+              <figcaption class="p-gutter-sm font-label text-label-sm text-center text-primary">1. Antes del baño</figcaption>
+            </figure>
+            <figure class="rounded-lg overflow-hidden bg-surface-container-low shadow-sm border border-outline-variant/30 group">
+              <div class="overflow-hidden h-28 sm:h-36">
+                <img src="~/img/spa-bano.webp" loading="lazy" alt="Mascota disfrutando del baño con espuma" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              </div>
+              <figcaption class="p-gutter-sm font-label text-label-sm text-center text-primary">2. Disfrutando el agua</figcaption>
+            </figure>
+            <figure class="rounded-lg overflow-hidden bg-surface-container-low shadow-sm border border-outline-variant/30 group">
+              <div class="overflow-hidden h-28 sm:h-36">
+                <img src="~/img/spa-despues.webp" loading="lazy" alt="Mascota recién arreglada y feliz" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              </div>
+              <figcaption class="p-gutter-sm font-label text-label-sm text-center text-primary">3. Limpia y feliz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NUESTRO EQUIPO -->
+  <section class="py-section-y">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="text-center max-w-2xl mx-auto mb-gutter-2xl reveal-on-scroll">
+        <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm">
+          Las mejores manos para cuidarlos.
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Un equipo apasionado que combina formación profesional con paciencia y trato respetuoso.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+        <!-- Team Member 1 -->
+        <article class="reveal-on-scroll group bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-outline-variant/40 transition-all duration-card-lift ease-card-lift hover:-translate-y-1.5 hover:shadow-lg flex flex-col">
+          <div class="overflow-hidden h-72 bg-surface-container">
+            <img src="~/img/dr-martin-sosa.webp" loading="lazy" alt="Dr. Martín Sosa, médico veterinario de Mimo Animal" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+            <h3 class="font-title text-title-lg text-primary">Dr. Martín Sosa</h3>
+            <p class="font-label text-label-md text-on-secondary-container bg-secondary-container/60 self-start px-gutter-sm py-gutter-xs rounded-full">Médico Veterinario — Clínica general</p>
+            <p class="font-body text-body-md text-on-surface pt-gutter-xs text-pretty">
+              Especializado en medicina preventiva y controles clínicos. Cree en consultas sin apuro para que cada perro se sienta tranquilo.
+            </p>
+          </div>
+        </article>
+
+        <!-- Team Member 2 -->
+        <article class="reveal-on-scroll group bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-outline-variant/40 transition-all duration-card-lift ease-card-lift hover:-translate-y-1.5 hover:shadow-lg flex flex-col" style="transition-delay: 110ms;">
+          <div class="overflow-hidden h-72 bg-surface-container">
+            <img src="~/img/dra-camila-ferreyra.webp" loading="lazy" alt="Dra. Camila Ferreyra, médica veterinaria especialista en felinos" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+            <h3 class="font-title text-title-lg text-primary">Dra. Camila Ferreyra</h3>
+            <p class="font-label text-label-md text-on-tertiary-container bg-tertiary-container self-start px-gutter-sm py-gutter-xs rounded-full">Médica Veterinaria — Felinos y cachorros</p>
+            <p class="font-body text-body-md text-on-surface pt-gutter-xs text-pretty">
+              Acompaña los primeros meses de vida, planes de vacunación y el manejo amigable adaptado especialmente a gatos.
+            </p>
+          </div>
+        </article>
+
+        <!-- Team Member 3 -->
+        <article class="reveal-on-scroll group bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-outline-variant/40 transition-all duration-card-lift ease-card-lift hover:-translate-y-1.5 hover:shadow-lg flex flex-col" style="transition-delay: 220ms;">
+          <div class="overflow-hidden h-72 bg-surface-container">
+            <img src="~/img/lucas-pereyra.webp" loading="lazy" alt="Lucas Pereyra, especialista en baño y peluquería animal" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+            <h3 class="font-title text-title-lg text-primary">Lucas Pereyra</h3>
+            <p class="font-label text-label-md text-on-primary-container bg-primary-container self-start px-gutter-sm py-gutter-xs rounded-full">Estilista y bienestar animal</p>
+            <p class="font-body text-body-md text-on-surface pt-gutter-xs text-pretty">
+              Experto en cortes respetuosos según cada raza y baños relajantes sin jaulas ni apuros, priorizando la comodidad.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GALERÍA DE MASCOTAS (Editorial Collage + Lightbox) -->
+  <section id="galeria" class="py-section-y bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-2xl reveal-on-scroll">
+        <div>
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-xs">
+            Nuestros pequeños protagonistas.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Momentos de consulta, baño, descanso y mucho cariño. Tocá cualquier foto para ampliarla.
+          </p>
+        </div>
+        <a href="@Negocio.InstagramUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border-2 border-primary text-primary font-label text-label-lg transition-colors duration-micro-hover hover:bg-primary hover:text-on-primary self-start sm:self-auto">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+          <span>Visitar Instagram</span>
+        </a>
+      </div>
+
+      <!-- Asymmetric Editorial Collage -->
+      <div class="grid grid-cols-2 md:grid-cols-12 md:auto-rows-[240px] gap-gutter-md reveal-photo">
+        <button type="button" class="gallery-item col-span-2 md:col-span-5 md:row-span-2 rounded-xl overflow-hidden shadow-sm group relative text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-src="@Url.Content("~/img/galeria-cachorro.webp")" data-caption="Momentos de cariño con nuestro equipo">
+          <img src="~/img/galeria-cachorro.webp" loading="lazy" alt="Asistente veterinaria abrazando a un cachorro golden" class="w-full h-64 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <span class="sr-only">Ampliar foto: Momentos de cariño con nuestro equipo</span>
+        </button>
+
+        <button type="button" class="gallery-item col-span-1 md:col-span-4 rounded-lg overflow-hidden shadow-sm group relative text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-src="@Url.Content("~/img/spa-bano.webp")" data-caption="Disfrutando de un baño tibio con espuma">
+          <img src="~/img/spa-bano.webp" loading="lazy" alt="Perro disfrutando del baño con burbujas" class="w-full h-44 sm:h-52 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <span class="sr-only">Ampliar foto: Disfrutando de un baño tibio con espuma</span>
+        </button>
+
+        <button type="button" class="gallery-item col-span-1 md:col-span-3 rounded-lg overflow-hidden shadow-sm group relative text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-src="@Url.Content("~/img/galeria-gato.webp")" data-caption="Gatos descansando tranquilos en nuestro espacio">
+          <img src="~/img/galeria-gato.webp" loading="lazy" alt="Gato atigrado descansando en un almohadón crema" class="w-full h-44 sm:h-52 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <span class="sr-only">Ampliar foto: Gatos descansando tranquilos en nuestro espacio</span>
+        </button>
+
+        <button type="button" class="gallery-item col-span-1 md:col-span-3 rounded-lg overflow-hidden shadow-sm group relative text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-src="@Url.Content("~/img/consulta-veterinaria.webp")" data-caption="Controles suaves en consulta">
+          <img src="~/img/consulta-veterinaria.webp" loading="lazy" alt="Perro en consulta veterinaria" class="w-full h-44 sm:h-52 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <span class="sr-only">Ampliar foto: Controles suaves en consulta</span>
+        </button>
+
+        <button type="button" class="gallery-item col-span-1 md:col-span-4 rounded-lg overflow-hidden shadow-sm group relative text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-src="@Url.Content("~/img/peluqueria-salon.webp")" data-caption="Recién arreglado y listo para volver a casa">
+          <img src="~/img/peluqueria-salon.webp" loading="lazy" alt="Perro recién arreglado en la peluquería" class="w-full h-44 sm:h-52 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <span class="sr-only">Ampliar foto: Recién arreglado y listo para volver a casa</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SOLICITAR TURNOS -->
+  <section id="turnos" class="py-section-y bg-primary text-on-primary relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-verde-salvia/15 blur-2xl" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+      <div class="bg-surface text-on-surface rounded-xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Photo & Intro -->
+        <div class="lg:col-span-5 bg-tertiary-container/50 p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg reveal-on-scroll">
+          <div>
+            <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm">
+              ¡Es momento de mimarlos!
+            </h2>
+            <p class="font-body text-body-lg text-on-surface text-pretty">
+              Contanos qué necesita tu compañero y coordinamos su próximo turno.
+            </p>
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md h-64 lg:h-80">
+            <img src="~/img/perro-atento.webp" loading="lazy" alt="Perro mirando atento esperando su turno en Mimo Animal" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 p-gutter-lg sm:p-gutter-xl lg:p-gutter-2xl">
+          <partial name="_FormularioTurno" model="new TurnoFormulario()" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. TESTIMONIOS: contenido de ejemplo (marcado como tal en la sección) -->
+  <section class="py-section-y">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl reveal-on-scroll">
+        <div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm mb-gutter-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+            <span>Opiniones de ejemplo para esta demo</span>
+          </span>
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-xs">
+            Ellos también hablan con el corazón.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Así se verían las opiniones de las familias que confían en el equipo. Reemplazalas por reseñas reales del cliente.
+          </p>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="testimonial-prev" type="button" aria-label="Testimonio anterior" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary transition-transform duration-micro-hover hover:bg-tertiary-container hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <button id="testimonial-next" type="button" aria-label="Siguiente testimonio" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary transition-transform duration-micro-hover hover:bg-tertiary-container hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Testimonials Grid / Mobile & Desktop Highlighted Carousel -->
+      <div id="testimonials-track" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Testimonio 1 -->
+        <article class="testimonial-card is-active bg-surface-container-low rounded-xl p-gutter-lg shadow-sm border-2 border-secondary/40 transition-all duration-card-lift flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs text-secondary" aria-label="Calificación 5 de 5 estrellas">
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              "Milo entraba con miedo a otras veterinarias y acá entra moviendo la cola. La paciencia de Martín y lo lindo que vuelve después del baño con Lucas no tiene precio."
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant/30">
+            <img src="~/img/mascota-milo.webp" loading="lazy" alt="Milo, golden retriever" class="w-12 h-12 rounded-full object-cover">
+            <div>
+              <p class="font-title text-title-md text-primary">Valentina Gómez</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Mamá de Milo</p>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Testimonio 2 -->
+        <article class="testimonial-card bg-surface-container-low rounded-xl p-gutter-lg shadow-sm border border-outline-variant/40 transition-all duration-card-lift flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs text-secondary" aria-label="Calificación 5 de 5 estrellas">
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              "Con Luna, que es gata y súper tímida, Camila tuvo una delicadeza increíble. Nos explicó todo claro y sin apuros. Se nota el amor real por los animales."
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant/30">
+            <img src="~/img/mascota-luna.webp" loading="lazy" alt="Luna, gata naranja" class="w-12 h-12 rounded-full object-cover">
+            <div>
+              <p class="font-title text-title-md text-primary">Santiago Ruiz</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Papá de Luna</p>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Testimonio 3 -->
+        <article class="testimonial-card bg-surface-container-low rounded-xl p-gutter-lg shadow-sm border border-outline-variant/40 transition-all duration-card-lift flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs text-secondary" aria-label="Calificación 5 de 5 estrellas">
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md icono-relleno" aria-hidden="true">star</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              "El espacio de peluquería es hermoso, limpio y tranquilo. Toby vuelve perfumado, suave y cero estresado. Súper recomendables."
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant/30">
+            <img src="~/img/mascota-toby.webp" loading="lazy" alt="Toby, perro salchicha" class="w-12 h-12 rounded-full object-cover">
+            <div>
+              <p class="font-title text-title-md text-primary">Florencia Díaz</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Mamá de Toby</p>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Dots Indicator -->
+      <div class="flex items-center justify-center gap-gutter-sm mt-gutter-lg" role="tablist" aria-label="Seleccionar testimonio">
+        <button type="button" class="testimonial-dot w-3 h-3 rounded-full bg-secondary transition-transform duration-micro-hover scale-125" data-index="0" aria-label="Ver testimonio 1"></button>
+        <button type="button" class="testimonial-dot w-3 h-3 rounded-full bg-outline-variant transition-transform duration-micro-hover" data-index="1" aria-label="Ver testimonio 2"></button>
+        <button type="button" class="testimonial-dot w-3 h-3 rounded-full bg-outline-variant transition-transform duration-micro-hover" data-index="2" aria-label="Ver testimonio 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES (Acordeón interactivo) -->
+  <section class="py-gutter-2xl bg-surface-container-low">
+    <div class="max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg reveal-on-scroll">
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-center mb-gutter-lg">
+        Preguntas frecuentes
+      </h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="faq-item bg-surface rounded-md border border-outline-variant/40 overflow-hidden">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-gutter-md text-left font-title text-title-md text-primary hover:bg-surface-container-low transition-colors duration-micro-hover">
+            <span>¿Necesito sacar turno previo para baño y peluquería?</span>
+            <span class="material-symbols-outlined faq-icon transition-transform duration-micro-hover" aria-hidden="true">expand_more</span>
+          </button>
+          <div hidden class="faq-content px-gutter-md pb-gutter-md font-body text-body-md text-on-surface">
+            Sí, trabajamos con turnos programados para dedicarle tiempo tranquilo a cada mascota sin esperas ni jaulas.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface rounded-md border border-outline-variant/40 overflow-hidden">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-gutter-md text-left font-title text-title-md text-primary hover:bg-surface-container-low transition-colors duration-micro-hover">
+            <span>¿Atienden gatos en horarios o espacios tranquilos?</span>
+            <span class="material-symbols-outlined faq-icon transition-transform duration-micro-hover" aria-hidden="true">expand_more</span>
+          </button>
+          <div hidden class="faq-content px-gutter-md pb-gutter-md font-body text-body-md text-on-surface">
+            ¡Por supuesto! Contamos con recepción amigable para felinos y consultas pausadas para minimizar cualquier estrés.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface rounded-md border border-outline-variant/40 overflow-hidden">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-gutter-md text-left font-title text-title-md text-primary hover:bg-surface-container-low transition-colors duration-micro-hover">
+            <span>¿Qué medios de pago aceptan?</span>
+            <span class="material-symbols-outlined faq-icon transition-transform duration-micro-hover" aria-hidden="true">expand_more</span>
+          </button>
+          <div hidden class="faq-content px-gutter-md pb-gutter-md font-body text-body-md text-on-surface">
+            Aceptamos efectivo, transferencia bancaria, tarjetas de débito y crédito, y Mercado Pago.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CONTACTO Y UBICACIÓN -->
+  <partial name="_Contacto" />
+
+<!-- Vista ampliada de la galería -->
+<div id="gallery-lightbox" hidden class="fixed inset-0 z-50 bg-primary/85 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+  <div class="bg-surface rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+    <button id="lightbox-close" type="button" aria-label="Cerrar imagen" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-surface text-primary shadow-md flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[70vh] object-cover" />
+    <p id="lightbox-caption" class="p-gutter-md font-title text-title-md text-primary text-center"></p>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

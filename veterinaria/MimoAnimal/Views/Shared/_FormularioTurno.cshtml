@@ -1,0 +1,86 @@
+@model TurnoFormulario
+@*
+  Formulario de turnos. Se usa en la página de inicio y en /turnos.
+  Envía por POST a TurnosController.Index, que valida, guarda el turno y redirige a la confirmación.
+*@
+@{
+    var campo = "w-full rounded-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-micro-hover hover:border-primary/60 focus:border-primary focus:bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:outline-none";
+    var etiqueta = "font-label text-label-md text-primary";
+    var error = "font-body text-body-sm text-error";
+    var hoy = HoraArgentina.Hoy();
+}
+<form id="turno-form" asp-controller="Turnos" asp-action="Index" method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+  <div asp-validation-summary="ModelOnly" class="sm:col-span-2 font-body text-body-sm text-error empty:hidden"></div>
+
+  @if (!string.IsNullOrWhiteSpace(Model.Detalle))
+  {
+    <div class="sm:col-span-2 flex items-start gap-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/40 p-gutter-md">
+      <span class="material-symbols-outlined text-primary icono-relleno" aria-hidden="true">pets</span>
+      <p class="font-body text-body-sm text-on-surface"><strong class="text-primary">Tu selección de spa:</strong> @Model.Detalle</p>
+      <input type="hidden" asp-for="Detalle" />
+    </div>
+  }
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Nombre del dueño *</span>
+    <input asp-for="NombreDueno" autocomplete="name" placeholder="Ej. Sofía Martínez" class="@campo" />
+    <span asp-validation-for="NombreDueno" class="@error"></span>
+  </label>
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Nombre de la mascota *</span>
+    <input asp-for="NombreMascota" placeholder="Ej. Milo" class="@campo" />
+    <span asp-validation-for="NombreMascota" class="@error"></span>
+  </label>
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Tipo de mascota</span>
+    <select asp-for="TipoMascota" asp-items="Html.GetEnumSelectList<TipoMascota>()" class="@campo"></select>
+  </label>
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Servicio</span>
+    <select asp-for="Servicio" asp-items="Html.GetEnumSelectList<ServicioTurno>()" class="@campo"></select>
+  </label>
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Fecha preferida</span>
+    <input asp-for="FechaPreferida" type="date" asp-format="{0:yyyy-MM-dd}" min="@hoy.ToString("yyyy-MM-dd")" max="@hoy.AddDays(60).ToString("yyyy-MM-dd")" class="@campo" />
+    <span asp-validation-for="FechaPreferida" class="@error"></span>
+  </label>
+
+  <label class="flex flex-col gap-gutter-xs">
+    <span class="@etiqueta">Teléfono de contacto *</span>
+    <input asp-for="Telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. +54 9 11 5555-1234" class="@campo" />
+    <span asp-validation-for="Telefono" class="@error"></span>
+  </label>
+
+  <fieldset class="sm:col-span-2 flex flex-col gap-gutter-xs">
+    <legend class="@etiqueta mb-gutter-xs">Franja horaria preferida</legend>
+    <div class="flex flex-wrap gap-gutter-sm">
+      @foreach (var franja in Enum.GetValues<FranjaHoraria>())
+      {
+        <label class="cursor-pointer">
+          <input type="radio" asp-for="Franja" value="@franja" id="franja-@franja" class="peer sr-only" />
+          <span class="inline-flex px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">@franja.Texto()</span>
+        </label>
+      }
+    </div>
+    <span asp-validation-for="Franja" class="@error"></span>
+    <span class="font-body text-body-sm text-on-surface-variant">@Negocio.Horarios</span>
+  </fieldset>
+
+  <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+    <span class="@etiqueta">Mensaje adicional</span>
+    <textarea asp-for="Mensaje" rows="3" placeholder="Contanos si tiene alguna necesidad especial, edad o preferencia horaria..." class="@campo"></textarea>
+    <span asp-validation-for="Mensaje" class="@error"></span>
+  </label>
+
+  <div class="sm:col-span-2 pt-gutter-xs flex flex-col gap-gutter-sm">
+    <button type="submit" class="w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+      <span>Solicitar turno por WhatsApp</span>
+    </button>
+    <p class="font-body text-body-sm text-on-surface-variant">Guardamos tu solicitud y te llevamos a WhatsApp con el mensaje listo para enviar.</p>
+  </div>
+</form>

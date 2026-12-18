@@ -1,0 +1,76 @@
+@* Sección de contacto y ubicación. Se usa en la página de inicio y en /turnos. Los datos salen de appsettings.json → "Negocio". *@
+<section id="contacto" class="py-section-y">
+  <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg reveal-on-scroll">
+        <div>
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance mb-gutter-sm">
+            Estamos acá para cuidarlos.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Pasá a conocernos o escribinos por WhatsApp para coordinar la visita de tu mascota.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md bg-surface-container-low p-gutter-lg rounded-xl border border-outline-variant/40 shadow-sm">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">location_on</span>
+            <div>
+              <p class="font-label text-label-md text-primary">Dirección</p>
+              <p class="font-body text-body-md text-on-surface">@Negocio.Direccion</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">call</span>
+            <div>
+              <p class="font-label text-label-md text-primary">Teléfono y WhatsApp</p>
+              <p class="font-body text-body-md text-on-surface">@Negocio.WhatsAppVisible</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">mail</span>
+            <div>
+              <p class="font-label text-label-md text-primary">Correo electrónico</p>
+              <a href="mailto:@Negocio.Email" class="font-body text-body-md text-on-surface hover:text-primary underline-offset-4 hover:underline">@Negocio.Email</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">schedule</span>
+            <div>
+              <p class="font-label text-label-md text-primary">Horarios de atención</p>
+              <p class="font-body text-body-md text-on-surface">@Negocio.Horarios</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <a href="@WhatsApp.Consulta()" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Escribinos por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md reveal-photo">
+        <div class="rounded-xl overflow-hidden shadow-md h-64 sm:h-72 bg-surface-container">
+          <img src="~/img/recepcion.webp" alt="Recepción cálida y luminosa de @Negocio.Nombre" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+        <div class="bg-tertiary-container/60 rounded-xl p-gutter-lg border border-outline-variant/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">map</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-primary">@Negocio.Nombre — @Negocio.Zona</p>
+              <p class="font-body text-body-sm text-on-surface">@Negocio.ReferenciaUbicacion</p>
+            </div>
+          </div>
+          <a href="@Negocio.MapaUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface text-primary font-label text-label-md shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5">
+            <span>Ver en Google Maps</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

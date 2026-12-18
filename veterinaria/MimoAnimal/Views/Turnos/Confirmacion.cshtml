@@ -1,0 +1,69 @@
+@model Turno
+@{
+    ViewData["Title"] = "Solicitud recibida";
+    var whatsAppUrl = ViewData["WhatsAppUrl"] as string ?? WhatsApp.Consulta();
+    var argentina = System.Globalization.CultureInfo.GetCultureInfo("es-AR");
+    var fecha = Model.FechaPreferida?.ToString("dddd d 'de' MMMM", argentina) ?? "A coordinar";
+}
+
+<section class="relative overflow-hidden py-section-y bg-surface-container-low">
+  <div class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-tertiary-container/60 blur-2xl animate-float-slow" aria-hidden="true"></div>
+
+  <div class="max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg relative">
+    <div class="bg-surface rounded-xl shadow-md border border-outline-variant/40 p-gutter-lg sm:p-gutter-2xl flex flex-col gap-gutter-lg hero-line-1">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md icono-relleno" aria-hidden="true">check_circle</span>
+        </div>
+        <div>
+          <p class="font-label text-label-md text-on-surface-variant">Solicitud N.º @Model.Id</p>
+          <h1 class="font-display text-display-md-mobile sm:text-display-md text-primary">¡Gracias, @Model.NombreDueno!</h1>
+        </div>
+      </div>
+
+      <p class="font-body text-body-lg text-on-surface text-pretty">
+        Guardamos la solicitud de turno para <strong class="text-primary">@Model.NombreMascota</strong>.
+        Ahora envianos el mensaje por WhatsApp y te confirmamos la disponibilidad.
+      </p>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md bg-surface-container-low rounded-lg p-gutter-lg border border-outline-variant/40">
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant">Servicio</dt>
+          <dd class="font-title text-title-md text-primary">@Model.Servicio.Texto()</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant">Mascota</dt>
+          <dd class="font-title text-title-md text-primary">@Model.NombreMascota (@Model.TipoMascota.Texto())</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant">Fecha preferida</dt>
+          <dd class="font-title text-title-md text-primary first-letter:uppercase">@fecha</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant">Franja</dt>
+          <dd class="font-title text-title-md text-primary">@Model.Franja.Texto()</dd>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.Detalle))
+        {
+          <div class="sm:col-span-2">
+            <dt class="font-label text-label-sm text-on-surface-variant">Detalle del spa</dt>
+            <dd class="font-body text-body-md text-on-surface">@Model.Detalle</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+        <a id="abrir-whatsapp" href="@whatsAppUrl" data-auto="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Enviar por WhatsApp</span>
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border-2 border-primary text-primary font-label text-label-lg transition-colors duration-micro-hover hover:bg-primary hover:text-on-primary">
+          Volver al inicio
+        </a>
+      </div>
+      <p id="aviso-whatsapp" class="font-body text-body-sm text-on-surface-variant" aria-live="polite">
+        El mensaje ya está escrito: solo tenés que tocar enviar en WhatsApp.
+      </p>
+    </div>
+  </div>
+</section>

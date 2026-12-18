@@ -1,0 +1,171 @@
+@{
+    ViewData["Title"] = "Atención veterinaria";
+    ViewData["Description"] = "Consultas, vacunación, controles de salud, desparasitación y manejo amigable para gatos. Pedí tu turno online.";
+}
+
+  <!-- Hero Atención Veterinaria -->
+  <section id="vet-hero" class="relative overflow-hidden py-section-y bg-surface-container-low">
+    <div class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-tertiary-container/60 blur-2xl animate-float-slow" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md hero-line-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">stethoscope</span>
+            <span>Medicina clínica y preventiva</span>
+          </span>
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance hero-line-1">
+            Porque su salud es lo primero.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface text-pretty hero-sub">
+            Los acompañamos con atención profesional, prevención y seguimiento en cada etapa de su vida, en consultas tranquilas y sin apuros.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a asp-controller="Turnos" asp-action="Index" asp-route-servicio="ConsultaVeterinaria" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+              <span>Consultar atención veterinaria</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+            </a>
+            <a href="#prestaciones" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+              <span>Ver prestaciones</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden shadow-lg border-4 border-surface bg-surface-container">
+            <img src="~/img/consulta-veterinaria.webp" alt="Veterinario examinando cariñosamente a un perro" class="w-full h-80 sm:h-96 object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prestaciones Detalladas con Filtro Interactivo -->
+  <section id="prestaciones" class="py-section-y">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl reveal-on-scroll">
+        <div>
+          <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary mb-gutter-xs">
+            Prestaciones veterinarias
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Filtrá por área para ver qué incluye cada consulta en Mimo Animal.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Filtrar prestaciones">
+          <button type="button" data-filter="all" aria-pressed="true" class="vet-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">Todas</button>
+          <button type="button" data-filter="prevencion" aria-pressed="false" class="vet-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md hover:bg-tertiary-container transition-colors">Prevención</button>
+          <button type="button" data-filter="clinica" aria-pressed="false" class="vet-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md hover:bg-tertiary-container transition-colors">Clínica general</button>
+          <button type="button" data-filter="felinos" aria-pressed="false" class="vet-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md hover:bg-tertiary-container transition-colors">Felinos</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-category="clinica" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Consultas veterinarias</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Evaluación clínica completa para perros y gatos, diagnóstico temprano y seguimiento personalizado sin apuros.
+          </p>
+        </article>
+
+        <article data-category="prevencion" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">vaccines</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Vacunación</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Calendarios completos para cachorros, gatitos y refuerzos anuales con registro claro y recordatorios.
+          </p>
+        </article>
+
+        <article data-category="clinica prevencion" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Controles de salud</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Chequeos periódicos de peso, corazón, dentadura y bienestar general para mascotas jóvenes y senior.
+          </p>
+        </article>
+
+        <article data-category="prevencion" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Desparasitación</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Planes internos y externos adaptados al peso, edad y hábitos de paseo de cada compañero.
+          </p>
+        </article>
+
+        <article data-category="prevencion clinica" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Orientación y prevención</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Asesoramiento en nutrición, adaptación de cachorros al hogar, comportamiento y cuidados estacionales.
+          </p>
+        </article>
+
+        <article data-category="felinos" class="vet-card reveal-on-scroll bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm transition-transform duration-card-lift hover:-translate-y-1 hover:shadow-md flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined icono-relleno" aria-hidden="true">pets</span>
+          </div>
+          <h3 class="font-title text-title-lg text-primary">Manejo amigable felino</h3>
+          <p class="font-body text-body-md text-on-surface flex-1">
+            Consultas pensadas para gatos, con tiempos pausados, superficie cálida y mínima manipulación invasiva.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo Médico -->
+  <section class="py-section-y bg-surface-container">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="text-center max-w-2xl mx-auto mb-gutter-xl reveal-on-scroll">
+        <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary mb-gutter-xs">
+          Profesionales que los cuidan como propios
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant">
+          Conocé al equipo veterinario detrás de cada consulta en Mimo Animal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl max-w-4xl mx-auto">
+        <article class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col sm:flex-row items-stretch">
+          <img src="~/img/dr-martin-sosa.webp" loading="lazy" alt="Dr. Martín Sosa" class="w-full sm:w-44 h-56 sm:h-auto object-cover object-top">
+          <div class="p-gutter-lg flex flex-col justify-center gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-primary">Dr. Martín Sosa</h3>
+            <p class="font-label text-label-md text-on-secondary-container bg-secondary-container/60 self-start px-gutter-sm py-gutter-xs rounded-full">Clínica general</p>
+            <p class="font-body text-body-sm text-on-surface pt-gutter-xs">Medicina preventiva y seguimiento clínico con trato paciente y cercano.</p>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col sm:flex-row items-stretch">
+          <img src="~/img/dra-camila-ferreyra.webp" loading="lazy" alt="Dra. Camila Ferreyra" class="w-full sm:w-44 h-56 sm:h-auto object-cover object-top">
+          <div class="p-gutter-lg flex flex-col justify-center gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-primary">Dra. Camila Ferreyra</h3>
+            <p class="font-label text-label-md text-on-tertiary-container bg-tertiary-container self-start px-gutter-sm py-gutter-xs rounded-full">Felinos y cachorros</p>
+            <p class="font-body text-body-sm text-on-surface pt-gutter-xs">Planes de vacunación, primeros controles y medicina amigable para gatos.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- Cierre con llamado a la acción -->
+<section class="py-section-y">
+  <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg text-center flex flex-col items-center gap-gutter-lg reveal-on-scroll">
+    <h2 class="font-display text-display-md-mobile sm:text-display-md text-primary text-balance">¿Le toca su control o una vacuna?</h2>
+    <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Pedí el turno online: elegís día y franja, y lo confirmamos por WhatsApp.</p>
+    <a asp-controller="Turnos" asp-action="Index" asp-route-servicio="ConsultaVeterinaria" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover hover:-translate-y-0.5 hover:shadow-md">
+      <span>Solicitar turno veterinario</span>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+    </a>
+  </div>
+</section>

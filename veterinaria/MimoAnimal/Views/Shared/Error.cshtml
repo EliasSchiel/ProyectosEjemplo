@@ -1,0 +1,26 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Algo salió mal";
+}
+
+<section class="py-section-y">
+  <div class="max-w-2xl mx-auto px-gutter-md sm:px-gutter-lg text-center flex flex-col items-center gap-gutter-lg">
+    <div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pets</span>
+    </div>
+    <h1 class="font-display text-display-md-mobile sm:text-display-md text-primary">No pudimos completar lo que pediste.</h1>
+    <p class="font-body text-body-lg text-on-surface-variant">
+      Probá de nuevo en unos minutos. Si querés pedir un turno ahora, escribinos directamente por WhatsApp.
+    </p>
+    @if (Model?.ShowRequestId == true)
+    {
+      <p class="font-body text-body-sm text-on-surface-variant">Código del error: <code>@Model.RequestId</code></p>
+    }
+    <div class="flex flex-wrap justify-center gap-gutter-md">
+      <a href="@WhatsApp.Consulta()" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span> Escribir por WhatsApp
+      </a>
+      <a asp-controller="Home" asp-action="Index" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border-2 border-primary text-primary font-label text-label-lg">Volver al inicio</a>
+    </div>
+  </div>
+</section>

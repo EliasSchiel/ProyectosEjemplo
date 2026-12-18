@@ -1,0 +1,53 @@
+@model TurnoFormulario
+@{
+    ViewData["Title"] = "Turnos y contacto";
+    ViewData["Description"] = "Pedí un turno para atención veterinaria o baño y peluquería. Elegí día y franja horaria y coordinalo por WhatsApp.";
+}
+
+  <!-- Booking Section -->
+  <section id="turnos-form-section" class="py-gutter-2xl bg-primary text-on-primary">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="max-w-2xl mb-gutter-xl hero-line-1">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md mb-gutter-md">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          <span>Coordinación de turnos</span>
+        </span>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-primary mb-gutter-sm">
+          ¡Es momento de mimarlos!
+        </h1>
+        <p class="font-body text-body-lg text-primary-container">
+          Contanos qué necesita tu compañero. Guardamos tu solicitud y la coordinamos por WhatsApp.
+        </p>
+      </div>
+
+      <div class="bg-surface text-on-surface rounded-xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Photo & Quick Tips -->
+        <div class="lg:col-span-4 bg-tertiary-container/50 p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="rounded-lg overflow-hidden shadow-md h-64 lg:h-80">
+            <img src="~/img/perro-atento.webp" alt="Perro mirando atento esperando su turno" class="w-full h-full object-cover">
+          </div>
+          <div class="bg-surface-container-low rounded-lg p-gutter-md border border-outline-variant/40 flex flex-col gap-gutter-xs">
+            <p class="font-title text-title-md text-primary flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">info</span>
+              <span>¿Cómo funciona?</span>
+            </p>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Completás los datos, guardamos tu solicitud y se abre WhatsApp con el mensaje listo para enviarnos. Te respondemos con la disponibilidad lo antes posible.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-8 p-gutter-lg sm:p-gutter-xl lg:p-gutter-2xl">
+          <partial name="_FormularioTurno" model="Model" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto y ubicación -->
+<partial name="_Contacto" />
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

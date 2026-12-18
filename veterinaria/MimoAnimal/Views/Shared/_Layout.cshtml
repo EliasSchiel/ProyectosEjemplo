@@ -1,0 +1,176 @@
+@{
+    // Controlador actual, para marcar la sección activa en el menú.
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var titulo = ViewData["Title"] is string t ? $"{t} · {Negocio.Nombre}" : $"{Negocio.Nombre} | Veterinaria & Estética";
+    var descripcion = ViewData["Description"] as string
+        ?? "Atención veterinaria y baño y peluquería para tu mascota en Palermo. Pedí tu turno online y coordinalo por WhatsApp.";
+
+    // (texto, controlador, fragmento) — el fragmento lleva a una sección de la página de inicio.
+    var enlaces = new (string Texto, string Controlador, string? Fragmento)[]
+    {
+        ("Inicio", "Home", null),
+        ("Nosotros", "Home", "nosotros"),
+        ("Servicios", "Servicios", null),
+        ("Baño y peluquería", "Peluqueria", null),
+        ("Galería", "Home", "galeria"),
+        ("Contacto", "Turnos", "contacto"),
+    };
+    bool EsActivo((string Texto, string Controlador, string? Fragmento) e) =>
+        e.Fragmento is null && string.Equals(e.Controlador, controlador, StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@titulo</title>
+  <meta name="description" content="@descripcion" />
+  <meta name="theme-color" content="#344C40" />
+  <link rel="icon" href="~/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@@600;700;800&family=Commissioner:wght@@400;500;600;700&display=swap" rel="stylesheet" />
+  @* Íconos: solo se descargan los que usa el sitio (lista icon_names en orden alfabético). *@
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@@24,400,0..1,0&icon_names=arrow_back,arrow_downward,arrow_forward,auto_awesome,bathtub,calendar_month,call,chat,check_circle,close,compare,compare_arrows,content_cut,door_open,expand_more,favorite,info,location_on,mail,map,menu,menu_book,open_in_new,pets,photo_camera,schedule,shield,spa,spark,star,stethoscope,vaccines,verified_user,volunteer_activism&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-gutter-md focus:py-gutter-sm focus:rounded-full focus:bg-primary focus:text-on-primary">Saltar al contenido</a>
+
+  <!-- Encabezado fijo -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-colors duration-card-lift">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <a asp-controller="Home" asp-action="Index" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm transition-transform duration-micro-hover group-hover:scale-105 group-hover:-rotate-6">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <ellipse cx="16" cy="20.5" rx="6.5" ry="5" fill="currentColor"></ellipse>
+            <circle cx="9.5" cy="12" r="2.6" fill="currentColor"></circle>
+            <circle cx="15" cy="9.5" r="2.6" fill="currentColor"></circle>
+            <circle cx="21" cy="10.5" r="2.6" fill="currentColor"></circle>
+            <circle cx="24.5" cy="15.5" r="2.3" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg text-primary leading-none tracking-tight">@Negocio.Nombre</span>
+          <span class="font-label text-label-sm text-on-surface-variant leading-tight">Veterinaria &amp; Estética</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+        @foreach (var e in enlaces)
+        {
+          var activo = EsActivo(e);
+          <a asp-controller="@e.Controlador" asp-action="Index" asp-fragment="@e.Fragmento"
+             aria-current="@(activo ? "page" : null)"
+             class="nav-link-animated font-label text-label-lg transition-colors duration-micro-hover @(activo ? "text-primary font-semibold" : "text-on-surface hover:text-primary")">@e.Texto</a>
+        }
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a asp-controller="Turnos" asp-action="Index" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-transform duration-micro-hover ease-micro-hover hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Solicitar turno</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary transition-colors duration-micro-hover hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span id="mobile-menu-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-outline-variant/40 bg-surface px-gutter-lg py-gutter-lg">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-md">
+        @foreach (var e in enlaces)
+        {
+          var activo = EsActivo(e);
+          <a asp-controller="@e.Controlador" asp-action="Index" asp-fragment="@e.Fragmento"
+             aria-current="@(activo ? "page" : null)"
+             class="mobile-nav-link font-label text-label-lg py-gutter-xs @(activo ? "text-primary font-semibold" : "text-on-surface hover:text-primary")">@e.Texto</a>
+        }
+        <a asp-controller="Turnos" asp-action="Index" class="mobile-nav-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-lg shadow-sm mt-gutter-sm">
+          <span>Solicitar turno</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    @RenderBody()
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-primary text-on-primary pt-gutter-2xl pb-gutter-xl relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-on-primary/15">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined icono-relleno" aria-hidden="true">pets</span>
+            </div>
+            <div>
+              <p class="font-display text-title-lg text-on-primary leading-none">@Negocio.Nombre</p>
+              <p class="font-label text-label-sm text-primary-container">Veterinaria &amp; Estética</p>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-primary-container/90 text-pretty">
+            Un espacio pensado para la salud, la higiene y el bienestar integral de tus mascotas en Buenos Aires.
+          </p>
+          <svg class="w-20 h-12 text-secondary-container" viewBox="0 0 90 50" fill="none" aria-hidden="true">
+            <path class="animate-wag" d="M18 32 C10 24, 8 15, 14 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+            <ellipse cx="40" cy="34" rx="18" ry="10" fill="currentColor"></ellipse>
+            <circle cx="60" cy="24" r="9" fill="currentColor"></circle>
+            <ellipse cx="56" cy="18" rx="3.5" ry="6" fill="currentColor"></ellipse>
+            <rect x="27" y="40" width="4" height="8" rx="2" fill="currentColor"></rect>
+            <rect x="47" y="40" width="4" height="8" rx="2" fill="currentColor"></rect>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-primary mb-gutter-xs">Navegación</h2>
+          @foreach (var e in enlaces.Take(5))
+          {
+            <a asp-controller="@e.Controlador" asp-action="Index" asp-fragment="@e.Fragmento" class="font-body text-body-sm text-primary-container hover:text-secondary transition-colors">@e.Texto</a>
+          }
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-primary mb-gutter-xs">Servicios principales</h2>
+          <a asp-controller="Servicios" asp-action="Index" class="font-body text-body-sm text-primary-container hover:text-secondary transition-colors">Consultas veterinarias</a>
+          <a asp-controller="Servicios" asp-action="Index" asp-fragment="prestaciones" class="font-body text-body-sm text-primary-container hover:text-secondary transition-colors">Vacunación y controles</a>
+          <a asp-controller="Peluqueria" asp-action="Index" class="font-body text-body-sm text-primary-container hover:text-secondary transition-colors">Baño y secado</a>
+          <a asp-controller="Peluqueria" asp-action="Index" asp-fragment="personalizador-bano" class="font-body text-body-sm text-primary-container hover:text-secondary transition-colors">Corte e higiene</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-primary mb-gutter-xs">Contacto</h2>
+          <p class="font-body text-body-sm text-primary-container">@Negocio.DireccionCorta</p>
+          <p class="font-body text-body-sm text-primary-container">@Negocio.WhatsAppVisible</p>
+          <p class="font-body text-body-sm text-primary-container">@Negocio.Email</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="@Negocio.InstagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram de @Negocio.Nombre" class="w-9 h-9 rounded-full bg-on-primary/10 flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="@WhatsApp.Consulta()" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de @Negocio.Nombre" class="w-9 h-9 rounded-full bg-on-primary/10 flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-primary-container/80">
+        <p>© @DateTime.Now.Year @Negocio.Nombre · Sitio de demostración con datos ficticios.</p>
+        <p class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-secondary icono-relleno" aria-hidden="true">pets</span>
+          <span>Hecho con cariño para ellos</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
